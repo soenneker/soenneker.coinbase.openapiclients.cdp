@@ -8,8 +8,9 @@ using System;
 namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
 {
     /// <summary>
-    /// Information about the originating Virtual Asset Service Provider (VASP) that handles cryptocurrency or other virtual assets on behalf of customers.
+    /// Information about the originating Virtual Asset Service Provider (VASP) thathandles cryptocurrency or other virtual assets on behalf of customers.&gt; **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted&gt; for backward compatibility; no removal date has been announced. Replacement:&gt; `financialServiceProvider` with the same `name` and `address` and a typed&gt; `identifier`. This party, the intermediary send originator, accepts&gt; `identifier.type` of `registry_id` (a UUID) or `lei`. The legacy `identifier`&gt; string is passed through unchanged and is not converted into a typed&gt; identifier. Do not send this field and `financialServiceProvider` for the&gt; same party.
     /// </summary>
+    [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TravelRuleOriginatorAllOf2VirtualAssetServiceProvider : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
@@ -38,7 +39,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PhysicalAddress Address { get => _explicitNullValueAddress; set { _explicitNullValueAddress = value; AdditionalData?.Remove("address"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("address"); else _explicitNullProperties?.Remove("address"); } }
         private global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PhysicalAddress _explicitNullValueAddress = default!;
 #endif
-        /// <summary>The Legal Entity Identifier of the originating Virtual Asset Service Provider (VASP).</summary>
+        /// <summary>Identifier of the originating Virtual Asset Service Provider (VASP), passed through as provided.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Identifier { get => _explicitNullValueIdentifier; set { _explicitNullValueIdentifier = value; AdditionalData?.Remove("identifier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("identifier"); else _explicitNullProperties?.Remove("identifier"); } }

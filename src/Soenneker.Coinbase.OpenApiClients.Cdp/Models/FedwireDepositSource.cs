@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
 {
     /// <summary>
-    /// The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination.
+    /// The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination. Sender details (`omad`, `accountNumber`, `originatorName`, and `originatorToBeneficiary`) are not captured for entity-owned Fedwire deposits: the first three are returned empty and `originatorToBeneficiary` may be absent. Match those deposits by deposit destination and reference code rather than by sender.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FedwireDepositSource : IAdditionalDataHolder, IParsable
@@ -30,7 +30,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
             else if (parseNode.GetChildNode("originatorToBeneficiary") is { } nullNodeOriginatorToBeneficiary && nullNodeOriginatorToBeneficiary.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OriginatorToBeneficiary = null;
         }
 
-        /// <summary>The originator&apos;s bank account number. Masked on webhook payloads.</summary>
+        /// <summary>The originator&apos;s bank account number. Masked on webhook payloads. Returned empty for entity Fedwire deposits.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccountNumber { get => _explicitNullValueAccountNumber; set { _explicitNullValueAccountNumber = value; AdditionalData?.Remove("accountNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accountNumber"); else _explicitNullProperties?.Remove("accountNumber"); } }
@@ -52,7 +52,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         public string Currency { get => _explicitNullValueCurrency; set { _explicitNullValueCurrency = value; AdditionalData?.Remove("currency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currency"); else _explicitNullProperties?.Remove("currency"); } }
         private string _explicitNullValueCurrency = default!;
 #endif
-        /// <summary>The Output Message Accountability Data (OMAD), a unique identifier assigned by the Fedwire network to the wire transfer message.</summary>
+        /// <summary>The Output Message Accountability Data (OMAD), a unique identifier assigned by the Fedwire network to the wire transfer message. Returned empty for entity Fedwire deposits.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Omad { get => _explicitNullValueOmad; set { _explicitNullValueOmad = value; AdditionalData?.Remove("omad"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("omad"); else _explicitNullProperties?.Remove("omad"); } }
@@ -62,7 +62,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         public string Omad { get => _explicitNullValueOmad; set { _explicitNullValueOmad = value; AdditionalData?.Remove("omad"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("omad"); else _explicitNullProperties?.Remove("omad"); } }
         private string _explicitNullValueOmad = default!;
 #endif
-        /// <summary>The name of the originator. Masked on webhook payloads.</summary>
+        /// <summary>The name of the originator. Masked on webhook payloads. Returned empty for entity Fedwire deposits.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OriginatorName { get => _explicitNullValueOriginatorName; set { _explicitNullValueOriginatorName = value; AdditionalData?.Remove("originatorName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("originatorName"); else _explicitNullProperties?.Remove("originatorName"); } }
@@ -72,7 +72,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         public string OriginatorName { get => _explicitNullValueOriginatorName; set { _explicitNullValueOriginatorName = value; AdditionalData?.Remove("originatorName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("originatorName"); else _explicitNullProperties?.Remove("originatorName"); } }
         private string _explicitNullValueOriginatorName = default!;
 #endif
-        /// <summary>The Originator to Beneficiary Information (OBI) lines from the Fedwire message. Up to 4 lines, each up to 35 characters. Free-form and may contain identifying information about the originator. Masked on webhook payloads.</summary>
+        /// <summary>The Originator to Beneficiary Information (OBI) lines from the Fedwire message. Up to 4 lines, each up to 35 characters. Free-form and may contain identifying information about the originator. Masked on webhook payloads. May be absent for entity Fedwire deposits.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? OriginatorToBeneficiary { get => _explicitNullValueOriginatorToBeneficiary; set { _explicitNullValueOriginatorToBeneficiary = value; AdditionalData?.Remove("originatorToBeneficiary"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("originatorToBeneficiary"); else _explicitNullProperties?.Remove("originatorToBeneficiary"); } }

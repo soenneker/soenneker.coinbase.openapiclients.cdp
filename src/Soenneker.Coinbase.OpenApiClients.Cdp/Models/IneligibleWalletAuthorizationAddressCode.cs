@@ -15,5 +15,9 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         #pragma warning disable CS1591
         SupersededByPreferredOption,
         #pragma warning restore CS1591
+        [EnumMember(Value = "option_unavailable")]
+        #pragma warning disable CS1591
+        OptionUnavailable,
+        #pragma warning restore CS1591
     }
 }

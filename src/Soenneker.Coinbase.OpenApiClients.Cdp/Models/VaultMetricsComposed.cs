@@ -30,7 +30,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The trailing 30-day net APY, in basis points, after all applicable performance fees. For example, `500` equates to 5%. Only present once sufficient history has been observed.</summary>
+        /// <summary>The trailing 30-day net APY, in basis points, after fees. It includes incentive rewards as well as base yield. For example, `590` equates to 5.9%. Only present once sufficient history has been observed.</summary>
         public int? ApyBps { get => _explicitNullValueApyBps; set { _explicitNullValueApyBps = value; AdditionalData?.Remove("apyBps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("apyBps"); else _explicitNullProperties?.Remove("apyBps"); } }
         private int? _explicitNullValueApyBps = default!;
         /// <summary>The time the APY metrics were last updated, in RFC 3339 format. Only present when `apyBps` is present.</summary>

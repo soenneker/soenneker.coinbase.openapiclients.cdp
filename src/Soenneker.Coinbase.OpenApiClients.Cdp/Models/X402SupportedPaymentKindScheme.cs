@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
 {
-    /// <summary>The scheme of the payment protocol.</summary>
+    /// <summary>The scheme of the payment protocol.- `exact`: pays exactly the amount the payment requirements ask for.- `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used.- `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum X402SupportedPaymentKindScheme
     {

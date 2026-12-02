@@ -22,6 +22,8 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
             else if (parseNode.GetChildNode("address") is { } nullNodeAddress && nullNodeAddress.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Address = null;
             if (parseNode.GetChildNode("financialInstitution") is null) { _explicitNullValueFinancialInstitution = default!; _explicitNullProperties?.Remove("financialInstitution"); }
             else if (parseNode.GetChildNode("financialInstitution") is { } nullNodeFinancialInstitution && nullNodeFinancialInstitution.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FinancialInstitution = null;
+            if (parseNode.GetChildNode("financialServiceProvider") is null) { _explicitNullValueFinancialServiceProvider = default!; _explicitNullProperties?.Remove("financialServiceProvider"); }
+            else if (parseNode.GetChildNode("financialServiceProvider") is { } nullNodeFinancialServiceProvider && nullNodeFinancialServiceProvider.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FinancialServiceProvider = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("walletType") is null) { _explicitNullValueWalletType = default!; _explicitNullProperties?.Remove("walletType"); }
@@ -40,7 +42,8 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PhysicalAddress Address { get => _explicitNullValueAddress; set { _explicitNullValueAddress = value; AdditionalData?.Remove("address"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("address"); else _explicitNullProperties?.Remove("address"); } }
         private global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PhysicalAddress _explicitNullValueAddress = default!;
 #endif
-        /// <summary>Name of the financial institution.</summary>
+        /// <summary>Name of the financial institution.&gt; **Deprecation Notice:** Superseded by `financialServiceProvider`. Accepted&gt; for backward compatibility; no removal date has been announced. Replacement:&gt; `financialServiceProvider.name` with a typed `identifier` — `registry_id` on&gt; the beneficiary, `registry_id` or `lei` on the intermediary send originator.&gt; Do not send both fields for the same party.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FinancialInstitution { get => _explicitNullValueFinancialInstitution; set { _explicitNullValueFinancialInstitution = value; AdditionalData?.Remove("financialInstitution"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("financialInstitution"); else _explicitNullProperties?.Remove("financialInstitution"); } }
@@ -49,6 +52,16 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
 #else
         public string FinancialInstitution { get => _explicitNullValueFinancialInstitution; set { _explicitNullValueFinancialInstitution = value; AdditionalData?.Remove("financialInstitution"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("financialInstitution"); else _explicitNullProperties?.Remove("financialInstitution"); } }
         private string _explicitNullValueFinancialInstitution = default!;
+#endif
+        /// <summary>Structured financial service provider for this party. On the beneficiary, `identifier.type` must be `registry_id`. On the originator, either `registry_id` or `lei` is accepted, and only when `isIntermediary` is true.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TravelRulePartyFinancialServiceProvider? FinancialServiceProvider { get => _explicitNullValueFinancialServiceProvider; set { _explicitNullValueFinancialServiceProvider = value; AdditionalData?.Remove("financialServiceProvider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("financialServiceProvider"); else _explicitNullProperties?.Remove("financialServiceProvider"); } }
+        private global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TravelRulePartyFinancialServiceProvider? _explicitNullValueFinancialServiceProvider = default!;
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TravelRulePartyFinancialServiceProvider FinancialServiceProvider { get => _explicitNullValueFinancialServiceProvider; set { _explicitNullValueFinancialServiceProvider = value; AdditionalData?.Remove("financialServiceProvider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("financialServiceProvider"); else _explicitNullProperties?.Remove("financialServiceProvider"); } }
+        private global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TravelRulePartyFinancialServiceProvider _explicitNullValueFinancialServiceProvider = default!;
 #endif
         /// <summary>Full name of the party.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -86,10 +99,11 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "address", n => { Address = n.GetObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PhysicalAddress>(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PhysicalAddress.CreateFromDiscriminatorValue); } },
                 { "financialInstitution", n => { FinancialInstitution = n.GetStringValue(); } },
+                { "financialServiceProvider", n => { FinancialServiceProvider = n.GetObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TravelRulePartyFinancialServiceProvider>(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TravelRulePartyFinancialServiceProvider.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "walletType", n => { var parsed = n.GetEnumValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TravelRuleBeneficiaryWalletType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWalletType = default; _explicitNullProperties?.Remove("walletType"); AdditionalData["walletType"] = unknown; } else { WalletType = parsed; AdditionalData.Remove("walletType"); } } },
             };
@@ -103,6 +117,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PhysicalAddress>("address", Address);
             writer.WriteStringValue("financialInstitution", FinancialInstitution);
+            writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TravelRulePartyFinancialServiceProvider>("financialServiceProvider", FinancialServiceProvider);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TravelRuleBeneficiaryWalletType>("walletType", WalletType);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

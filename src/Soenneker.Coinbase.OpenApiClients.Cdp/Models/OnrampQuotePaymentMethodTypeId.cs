@@ -19,6 +19,10 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         #pragma warning disable CS1591
         ApplePay,
         #pragma warning restore CS1591
+        [EnumMember(Value = "GOOGLE_PAY")]
+        #pragma warning disable CS1591
+        GooglePay,
+        #pragma warning restore CS1591
         [EnumMember(Value = "PAYPAL")]
         #pragma warning disable CS1591
         Paypal,

@@ -427,5 +427,9 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         #pragma warning disable CS1591
         MandateInvalidStatus,
         #pragma warning restore CS1591
+        [EnumMember(Value = "policy_not_applicable")]
+        #pragma warning disable CS1591
+        PolicyNotApplicable,
+        #pragma warning restore CS1591
     }
 }

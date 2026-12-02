@@ -34,7 +34,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.Transfers.Item.TravelRule
         {
         }
         /// <summary>
-        /// Submit travel rule information for a deposit transfer held pending compliance review.Required fields vary by jurisdiction and may include originator name, address, date of birth, personal ID, and VASP information.If the submitted information satisfies all jurisdictional requirements, `status` will be `completed` and the transfer will proceed. Otherwise, `status` will be `incomplete` and `missingFields` will indicate which fields still need to be provided.
+        /// Submit travel rule information for a deposit transfer held pending compliance review.Required fields vary by jurisdiction and may include originator name, address, date of birth, personal ID, `accountNumber`, and `financialServiceProvider`.If the submitted information satisfies all jurisdictional requirements, `status` will be `completed` and the transfer will proceed. Otherwise, `status` will be `incomplete` and `missingFields` will indicate which fields still need to be provided.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.DepositTravelRuleResponse"/></returns>
         /// <param name="body">Request body for submitting travel rule information for a deposit transfer. Required fields vary by jurisdiction.</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.Transfers.Item.TravelRule
             return await RequestAdapter.SendAsync<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.DepositTravelRuleResponse>(requestInfo, global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.DepositTravelRuleResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Submit travel rule information for a deposit transfer held pending compliance review.Required fields vary by jurisdiction and may include originator name, address, date of birth, personal ID, and VASP information.If the submitted information satisfies all jurisdictional requirements, `status` will be `completed` and the transfer will proceed. Otherwise, `status` will be `incomplete` and `missingFields` will indicate which fields still need to be provided.
+        /// Submit travel rule information for a deposit transfer held pending compliance review.Required fields vary by jurisdiction and may include originator name, address, date of birth, personal ID, `accountNumber`, and `financialServiceProvider`.If the submitted information satisfies all jurisdictional requirements, `status` will be `completed` and the transfer will proceed. Otherwise, `status` will be `incomplete` and `missingFields` will indicate which fields still need to be provided.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request body for submitting travel rule information for a deposit transfer. Required fields vary by jurisdiction.</param>

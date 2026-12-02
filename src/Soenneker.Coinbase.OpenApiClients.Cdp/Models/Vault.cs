@@ -88,7 +88,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         /// <summary>The network on which the lend resource (catalog vault or vault) is deployed.</summary>
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.LendNetwork? Network { get => _explicitNullValueNetwork; set { _explicitNullValueNetwork = value; AdditionalData?.Remove("network"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network"); else _explicitNullProperties?.Remove("network"); } }
         private global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.LendNetwork? _explicitNullValueNetwork = default!;
-        /// <summary>Your performance fee, in basis points. CDP charges an additional fee equal to currently 10% (1000 bps) of your fee.</summary>
+        /// <summary>Your performance fee, in basis points. CDP charges an additional fee equal to currently 10% (1000 bps) of your fee. The fee applies to base yield only and does not apply to incentive rewards. `metrics.apyBps` includes those rewards.</summary>
         public int? PerformanceFeeBps { get => _explicitNullValuePerformanceFeeBps; set { _explicitNullValuePerformanceFeeBps = value; AdditionalData?.Remove("performanceFeeBps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("performanceFeeBps"); else _explicitNullProperties?.Remove("performanceFeeBps"); } }
         private int? _explicitNullValuePerformanceFeeBps = default!;
         /// <summary>The lifecycle status of the vault. A vault is `pending` from creation until its deployment user operation succeeds onchain, then `active`. If the deployment user operation fails onchain, then the status is `failed`.</summary>

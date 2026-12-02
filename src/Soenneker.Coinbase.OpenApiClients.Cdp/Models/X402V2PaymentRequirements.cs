@@ -82,7 +82,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         public string PayTo { get => _explicitNullValuePayTo; set { _explicitNullValuePayTo = value; AdditionalData?.Remove("payTo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payTo"); else _explicitNullProperties?.Remove("payTo"); } }
         private string _explicitNullValuePayTo = default!;
 #endif
-        /// <summary>The scheme of the payment protocol to use. Supported schemes are `exact`, `upto`, and `batch-settlement`.</summary>
+        /// <summary>The scheme of the payment protocol to use.- `exact`: pays exactly the amount the payment requirements ask for.- `upto`: authorizes a maximum amount and lets the facilitator settle for the actual amount used.- `batch-settlement`: uses pre-funded payment channels with off-chain vouchers that servers batch-claim in one on-chain transaction.</summary>
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.X402V2PaymentRequirementsScheme? Scheme { get => _explicitNullValueScheme; set { _explicitNullValueScheme = value; AdditionalData?.Remove("scheme"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scheme"); else _explicitNullProperties?.Remove("scheme"); } }
         private global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.X402V2PaymentRequirementsScheme? _explicitNullValueScheme = default!;
         /// <summary>

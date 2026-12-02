@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Coinbase.OpenApiClients.Cdp.V2.Acceptance;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.Accounts;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.Customers;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.Data;
@@ -17,7 +18,6 @@ using Soenneker.Coinbase.OpenApiClients.Cdp.V2.PaymentMethods;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.PaymentSessions;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.Solana;
-using Soenneker.Coinbase.OpenApiClients.Cdp.V2.TopUpLinks;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.Transfers;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.X402;
 using System.Collections.Generic;
@@ -32,6 +32,11 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class V2RequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The acceptance property</summary>
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Acceptance.AcceptanceRequestBuilder Acceptance
+        {
+            get => new global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Acceptance.AcceptanceRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The accounts property</summary>
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Accounts.AccountsRequestBuilder Accounts
         {
@@ -106,11 +111,6 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Solana.SolanaRequestBuilder Solana
         {
             get => new global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Solana.SolanaRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The topUpLinks property</summary>
-        public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.TopUpLinks.TopUpLinksRequestBuilder TopUpLinks
-        {
-            get => new global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.TopUpLinks.TopUpLinksRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The transfers property</summary>
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Transfers.TransfersRequestBuilder Transfers
