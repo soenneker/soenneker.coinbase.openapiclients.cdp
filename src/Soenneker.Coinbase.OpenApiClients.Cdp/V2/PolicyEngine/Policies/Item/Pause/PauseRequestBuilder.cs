@@ -22,7 +22,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pa
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PauseRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/policy-engine/policies/{policyId}/pause", pathParameters)
+        public PauseRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/policy-engine/policies/{policyId}/pause{?groupType*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pa
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PauseRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/policy-engine/policies/{policyId}/pause", rawUrl)
+        public PauseRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/policy-engine/policies/{policyId}/pause{?groupType*}", rawUrl)
         {
         }
         /// <summary>
@@ -48,11 +48,11 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pa
         /// <exception cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Policy?> PostAsync(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PausePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Policy?> PostAsync(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PausePolicyRequest body, Action<RequestConfiguration<global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pause.PauseRequestBuilder.PauseRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Policy> PostAsync(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PausePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Policy> PostAsync(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PausePolicyRequest body, Action<RequestConfiguration<global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pause.PauseRequestBuilder.PauseRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -78,11 +78,11 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pa
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PausePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PausePolicyRequest body, Action<RequestConfiguration<global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pause.PauseRequestBuilder.PauseRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PausePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PausePolicyRequest body, Action<RequestConfiguration<global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pause.PauseRequestBuilder.PauseRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -100,6 +100,16 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pa
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pause.PauseRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.Item.Pause.PauseRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Pause a policy so it is skipped during evaluation as if it were not attached. The policy keeps its ID, scope, and rules. If already paused, this returns the policy with the original pausedAt and replaces resumeAt with the requested time, or clears resumeAt if no time is supplied.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PauseRequestBuilderPostQueryParameters 
+        {
+            /// <summary>Selects whether this request uses the entity ID or the project ID from the caller&apos;s credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity&apos;s custodial accounts. This is independent of a policy&apos;s `scope`, which says whether a policy applies to a single account or to the whole project.</summary>
+            [QueryParameter("groupType")]
+            public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PolicyGroupType? GroupType { get; set; }
         }
     }
 }

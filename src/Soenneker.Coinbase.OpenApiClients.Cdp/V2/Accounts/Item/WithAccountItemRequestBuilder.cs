@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Coinbase.OpenApiClients.Cdp.Models;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.Accounts.Item.Balances;
+using Soenneker.Coinbase.OpenApiClients.Cdp.V2.Accounts.Item.Policy;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -22,6 +23,11 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.Accounts.Item
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Accounts.Item.Balances.BalancesRequestBuilder Balances
         {
             get => new global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Accounts.Item.Balances.BalancesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The policy property</summary>
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Accounts.Item.Policy.PolicyRequestBuilder Policy
+        {
+            get => new global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Accounts.Item.Policy.PolicyRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Accounts.Item.WithAccountItemRequestBuilder"/> and sets the default values.

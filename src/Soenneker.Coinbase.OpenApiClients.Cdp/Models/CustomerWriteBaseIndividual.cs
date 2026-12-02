@@ -48,7 +48,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
             else if (parseNode.GetChildNode("ssnLast4") is { } nullNodeSsnLast4 && nullNodeSsnLast4.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SsnLast4 = null;
         }
 
-        /// <summary>Primary residential address. Only US addresses are currentlysupported. Non-US `countryCode` values are rejected with a 400.</summary>
+        /// <summary>Primary residential address. Only US addresses are currentlysupported. Non-US `countryCode` values are rejected with a 400.`line1` and `line2` are each at most 35 characters, `city` atmost 40, and `postCode` at most 16. Abbreviate a long streetas described on `CustomerAddress`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.IndividualInputAddress? Address { get => _explicitNullValueAddress; set { _explicitNullValueAddress = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("address"); else _explicitNullProperties?.Remove("address"); } }
@@ -94,7 +94,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         /// <summary>Expected annual volume of activity on the account, expressed as adollar range. Use the dollar-honest ids below:- `under_1k`: $0 – $1,000- `1k_to_10k`: $1,000 – $10,000- `10k_to_100k`: $10,000 – $100,000- `100k_to_250k`: $100,000 – $250,000- `250k_to_750k`: $250,000 – $750,000- `750k_to_1_5m`: $750,000 – $1.5M- `1_5m_plus`: $1.5M+</summary>
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.IndividualInputExpectedVolume? ExpectedVolume { get => _explicitNullValueExpectedVolume; set { _explicitNullValueExpectedVolume = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expectedVolume"); else _explicitNullProperties?.Remove("expectedVolume"); } }
         private global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.IndividualInputExpectedVolume? _explicitNullValueExpectedVolume = default!;
-        /// <summary>First name (given name).</summary>
+        /// <summary>First name (given name). At most 60 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FirstName { get => _explicitNullValueFirstName; set { _explicitNullValueFirstName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("firstName"); else _explicitNullProperties?.Remove("firstName"); } }
@@ -114,7 +114,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         public string FullSsn { get => _explicitNullValueFullSsn; set { _explicitNullValueFullSsn = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fullSsn"); else _explicitNullProperties?.Remove("fullSsn"); } }
         private string _explicitNullValueFullSsn = default!;
 #endif
-        /// <summary>Last name (family name/surname).</summary>
+        /// <summary>Last name (family name/surname). At most 60 characters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LastName { get => _explicitNullValueLastName; set { _explicitNullValueLastName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lastName"); else _explicitNullProperties?.Remove("lastName"); } }

@@ -32,6 +32,8 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
             else if (parseNode.GetChildNode("executedAt") is { } nullNodeExecutedAt && nullNodeExecutedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExecutedAt = null;
             if (parseNode.GetChildNode("expiresAt") is null) { _explicitNullValueExpiresAt = default!; _explicitNullProperties?.Remove("expiresAt"); }
             else if (parseNode.GetChildNode("expiresAt") is { } nullNodeExpiresAt && nullNodeExpiresAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpiresAt = null;
+            if (parseNode.GetChildNode("failureDetails") is null) { _explicitNullValueFailureDetails = default!; _explicitNullProperties?.Remove("failureDetails"); }
+            else if (parseNode.GetChildNode("failureDetails") is { } nullNodeFailureDetails && nullNodeFailureDetails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FailureDetails = null;
             if (parseNode.GetChildNode("failureReason") is null) { _explicitNullValueFailureReason = default!; _explicitNullProperties?.Remove("failureReason"); }
             else if (parseNode.GetChildNode("failureReason") is { } nullNodeFailureReason && nullNodeFailureReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FailureReason = null;
             if (parseNode.GetChildNode("fees") is null) { _explicitNullValueFees = default!; _explicitNullProperties?.Remove("fees"); }
@@ -102,6 +104,16 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         /// <summary>The date and time when this transfer will expire if not executed. Only present for `quoted` status. A new transfer must be created to obtain an updated quote after expiration. Required when validateOnly is false.</summary>
         public DateTimeOffset? ExpiresAt { get => _explicitNullValueExpiresAt; set { _explicitNullValueExpiresAt = value; AdditionalData?.Remove("expiresAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expiresAt"); else _explicitNullProperties?.Remove("expiresAt"); } }
         private DateTimeOffset? _explicitNullValueExpiresAt = default!;
+        /// <summary>Structured, machine-readable failure information. Always present when status is `failed` (a `generic_failure` code is used when no more specific code applies), and omitted otherwise. Prefer this over the free-text `failureReason` for programmatic error handling.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferFailureDetailsComposed? FailureDetails { get => _explicitNullValueFailureDetails; set { _explicitNullValueFailureDetails = value; AdditionalData?.Remove("failureDetails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failureDetails"); else _explicitNullProperties?.Remove("failureDetails"); } }
+        private global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferFailureDetailsComposed? _explicitNullValueFailureDetails = default!;
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferFailureDetailsComposed FailureDetails { get => _explicitNullValueFailureDetails; set { _explicitNullValueFailureDetails = value; AdditionalData?.Remove("failureDetails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failureDetails"); else _explicitNullProperties?.Remove("failureDetails"); } }
+        private global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferFailureDetailsComposed _explicitNullValueFailureDetails = default!;
+#endif
         /// <summary>The reason for failure, if the transfer failed. Only present when status is `failed`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -231,7 +243,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(19)
+            return new Dictionary<string, Action<IParseNode>>(20)
             {
                 { "completedAt", n => { CompletedAt = n.GetDateTimeOffsetValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -240,6 +252,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
                 { "exchangeRate", n => { ExchangeRate = n.GetObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferExchangeRate>(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferExchangeRate.CreateFromDiscriminatorValue); } },
                 { "executedAt", n => { ExecutedAt = n.GetDateTimeOffsetValue(); } },
                 { "expiresAt", n => { ExpiresAt = n.GetDateTimeOffsetValue(); } },
+                { "failureDetails", n => { FailureDetails = n.GetObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferFailureDetailsComposed>(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferFailureDetailsComposed.CreateFromDiscriminatorValue); } },
                 { "failureReason", n => { FailureReason = n.GetStringValue(); } },
                 { "fees", n => { Fees = n.GetCollectionOfObjectValues<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferFee>(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferFee.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferMetadata>(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferMetadata.CreateFromDiscriminatorValue); } },
@@ -268,6 +281,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
             writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferExchangeRate>("exchangeRate", ExchangeRate);
             writer.WriteDateTimeOffsetValue("executedAt", ExecutedAt);
             writer.WriteDateTimeOffsetValue("expiresAt", ExpiresAt);
+            writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferFailureDetailsComposed>("failureDetails", FailureDetails);
             writer.WriteStringValue("failureReason", FailureReason);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferFee>("fees", Fees);
             writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferMetadata>("metadata", Metadata);

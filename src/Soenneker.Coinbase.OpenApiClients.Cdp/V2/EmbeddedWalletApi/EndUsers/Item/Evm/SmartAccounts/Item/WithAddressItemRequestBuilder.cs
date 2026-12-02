@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.EmbeddedWalletApi.EndUsers.Item.Evm.SmartAccounts.Item.BorrowPositions;
+using Soenneker.Coinbase.OpenApiClients.Cdp.V2.EmbeddedWalletApi.EndUsers.Item.Evm.SmartAccounts.Item.Lend;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.EmbeddedWalletApi.EndUsers.Item.Evm.SmartAccounts.Item.Send;
 using Soenneker.Coinbase.OpenApiClients.Cdp.V2.EmbeddedWalletApi.EndUsers.Item.Evm.SmartAccounts.Item.UserOperations;
 using System.Collections.Generic;
@@ -21,6 +22,11 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.EmbeddedWalletApi.EndUsers.It
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.EmbeddedWalletApi.EndUsers.Item.Evm.SmartAccounts.Item.BorrowPositions.BorrowPositionsRequestBuilder BorrowPositions
         {
             get => new global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.EmbeddedWalletApi.EndUsers.Item.Evm.SmartAccounts.Item.BorrowPositions.BorrowPositionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The lend property</summary>
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.EmbeddedWalletApi.EndUsers.Item.Evm.SmartAccounts.Item.Lend.LendRequestBuilder Lend
+        {
+            get => new global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.EmbeddedWalletApi.EndUsers.Item.Evm.SmartAccounts.Item.Lend.LendRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The send property</summary>
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.EmbeddedWalletApi.EndUsers.Item.Evm.SmartAccounts.Item.Send.SendRequestBuilder Send

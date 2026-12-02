@@ -35,7 +35,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PoliciesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/policy-engine/policies{?pageSize*,pageToken*,scope*}", pathParameters)
+        public PoliciesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/policy-engine/policies{?groupType*,pageSize*,pageToken*,scope*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,11 +43,11 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public PoliciesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/policy-engine/policies{?pageSize*,pageToken*,scope*}", rawUrl)
+        public PoliciesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/policy-engine/policies{?groupType*,pageSize*,pageToken*,scope*}", rawUrl)
         {
         }
         /// <summary>
-        /// Lists the policies belonging to the developer&apos;s CDP Project. Use the `scope` parameter to filter the policies by scope.The response is paginated, and by default, returns 20 policies per page.
+        /// Lists the project&apos;s policies by default, or the entity&apos;s policies when `groupType=entity`. Use the `scope` parameter to filter the policies by scope.The response is paginated, and by default, returns 20 policies per page.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.ListPolicies200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -90,11 +90,11 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies
         /// <exception cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Error">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Policy?> PostAsync(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Policy?> PostAsync(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreatePolicyRequest body, Action<RequestConfiguration<global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.PoliciesRequestBuilder.PoliciesRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Policy> PostAsync(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Policy> PostAsync(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreatePolicyRequest body, Action<RequestConfiguration<global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.PoliciesRequestBuilder.PoliciesRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -113,7 +113,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies
             return await RequestAdapter.SendAsync<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Policy>(requestInfo, global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Policy.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the policies belonging to the developer&apos;s CDP Project. Use the `scope` parameter to filter the policies by scope.The response is paginated, and by default, returns 20 policies per page.
+        /// Lists the project&apos;s policies by default, or the entity&apos;s policies when `groupType=entity`. Use the `scope` parameter to filter the policies by scope.The response is paginated, and by default, returns 20 policies per page.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -139,11 +139,11 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreatePolicyRequest body, Action<RequestConfiguration<global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.PoliciesRequestBuilder.PoliciesRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreatePolicyRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreatePolicyRequest body, Action<RequestConfiguration<global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.PoliciesRequestBuilder.PoliciesRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -163,11 +163,14 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies
             return new global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies.PoliciesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the policies belonging to the developer&apos;s CDP Project. Use the `scope` parameter to filter the policies by scope.The response is paginated, and by default, returns 20 policies per page.
+        /// Lists the project&apos;s policies by default, or the entity&apos;s policies when `groupType=entity`. Use the `scope` parameter to filter the policies by scope.The response is paginated, and by default, returns 20 policies per page.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PoliciesRequestBuilderGetQueryParameters 
         {
+            /// <summary>Selects whether this request uses the entity ID or the project ID from the caller&apos;s credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity&apos;s custodial accounts. This is independent of a policy&apos;s `scope`, which says whether a policy applies to a single account or to the whole project.</summary>
+            [QueryParameter("groupType")]
+            public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PolicyGroupType? GroupType { get; set; }
             /// <summary>The number of resources to return per page.</summary>
             [QueryParameter("pageSize")]
             public int? PageSize { get; set; }
@@ -181,9 +184,19 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.PolicyEngine.Policies
             [QueryParameter("pageToken")]
             public string PageToken { get; set; }
 #endif
-            /// <summary>The scope of the policies to return. If `project`, the response will include exactly one policy, which is the project-level policy. If `account`, the response will include all account-level policies for the developer&apos;s CDP Project.</summary>
+            /// <summary>The scope of the policies to return for the group selected by `groupType`. If `project`, the response will include exactly one policy, which is that group&apos;s project-level policy. If `account`, the response will include all account-level policies of that group.</summary>
             [QueryParameter("scope")]
             public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.ListPoliciesScopeParameter? Scope { get; set; }
+        }
+        /// <summary>
+        /// Create a policy that can be used to govern the behavior of accounts.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class PoliciesRequestBuilderPostQueryParameters 
+        {
+            /// <summary>Selects whether this request uses the entity ID or the project ID from the caller&apos;s credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity&apos;s custodial accounts. This is independent of a policy&apos;s `scope`, which says whether a policy applies to a single account or to the whole project.</summary>
+            [QueryParameter("groupType")]
+            public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PolicyGroupType? GroupType { get; set; }
         }
     }
 }

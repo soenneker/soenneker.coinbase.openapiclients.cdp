@@ -141,7 +141,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         public string RefundId { get => _explicitNullValueRefundId; set { _explicitNullValueRefundId = value; AdditionalData?.Remove("refundId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refundId"); else _explicitNullProperties?.Remove("refundId"); } }
         private string _explicitNullValueRefundId = default!;
 #endif
-        /// <summary>The source from which the refund is funded. Can be a CDP account or an onchain address.</summary>
+        /// <summary>The source from which the refund is funded. Can be a CDP account, an onchain address, or a Coinbase retail account.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.RefundSourceComposed? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }

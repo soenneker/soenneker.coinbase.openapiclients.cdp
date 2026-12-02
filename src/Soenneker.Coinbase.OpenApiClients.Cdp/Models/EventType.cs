@@ -95,6 +95,18 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         #pragma warning disable CS1591
         PaymentsTransfersTravelRuleCompleted,
         #pragma warning restore CS1591
+        [EnumMember(Value = "payments.deposit_destinations.initiated")]
+        #pragma warning disable CS1591
+        PaymentsDepositDestinationsInitiated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "payments.deposit_destinations.activated")]
+        #pragma warning disable CS1591
+        PaymentsDepositDestinationsActivated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "payments.deposit_destinations.deactivated")]
+        #pragma warning disable CS1591
+        PaymentsDepositDestinationsDeactivated,
+        #pragma warning restore CS1591
         [EnumMember(Value = "onramp.transaction.created")]
         #pragma warning disable CS1591
         OnrampTransactionCreated,

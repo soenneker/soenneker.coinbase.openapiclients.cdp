@@ -8,8 +8,9 @@ using System;
 namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
 {
     /// <summary>
-    /// Information about the Virtual Asset Service Provider (VASP) for a deposit travel rule submission.
+    /// Information about the Virtual Asset Service Provider (VASP) for a deposittravel rule submission.&gt; **Deprecation Notice:** Superseded by&gt; `DepositTravelRuleOriginator.financialServiceProvider`. Accepted for backward&gt; compatibility; no removal date has been announced. The deposit originator&gt; accepts `identifier.type: registry_id` only, as a UUID; `lei` is rejected. The&gt; legacy `identifier` string is passed through unchanged and is not a substitute&gt; for a registry ID. Do not send this field and `financialServiceProvider` for the&gt; same party.
     /// </summary>
+    [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class DepositTravelRuleVasp : IAdditionalDataHolder, IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
@@ -26,7 +27,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The Legal Entity Identifier (LEI) of the Virtual Asset Service Provider (VASP).</summary>
+        /// <summary>Identifier of the Virtual Asset Service Provider (VASP), passed through as provided.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Identifier { get => _explicitNullValueIdentifier; set { _explicitNullValueIdentifier = value; AdditionalData?.Remove("identifier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("identifier"); else _explicitNullProperties?.Remove("identifier"); } }

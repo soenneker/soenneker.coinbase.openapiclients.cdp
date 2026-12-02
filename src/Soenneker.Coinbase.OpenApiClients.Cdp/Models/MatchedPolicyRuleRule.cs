@@ -8,39 +8,200 @@ using System;
 namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
 {
     /// <summary>
-    /// The full rule as defined at the evaluated policy version (`policy.updatedAt`).
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreateEndUserEvmSwapRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PrepareUserOperationRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmAssetRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmTransactionRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserOperationRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolAssetRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolTransactionRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEvmTransactionRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendSolTransactionRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendUserOperationRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmHashRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmMessageRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTransactionRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTypedDataRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolMessageRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolTransactionRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmHashRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmMessageRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTransactionRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTypedDataRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolMessageRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolTransactionRule"/>, <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferRule"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class MatchedPolicyRuleRule : IAdditionalDataHolder, IParsable
-    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
-        // Track explicitly assigned nulls separately from absent properties.
-        private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
+    public partial class MatchedPolicyRuleRule : IComposedTypeWrapper, IParsable
+    , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
+        // Preserve ambiguous union payloads without inventing a discriminator.
+        /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
+        public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
+        public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
-        {
-            if (parseNode.GetChildNode("operation") is null) { _explicitNullValueOperation = default!; _explicitNullProperties?.Remove("operation"); }
-            else if (parseNode.GetChildNode("operation") is { } nullNodeOperation && nullNodeOperation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Operation = null;
-        }
-
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The operation property</summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreateEndUserEvmSwapRule"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Operation { get => _explicitNullValueOperation; set { _explicitNullValueOperation = value; AdditionalData?.Remove("operation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operation"); else _explicitNullProperties?.Remove("operation"); } }
-        private string? _explicitNullValueOperation = default!;
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreateEndUserEvmSwapRule? CreateEndUserEvmSwapRule { get; set; }
 #nullable restore
 #else
-        public string Operation { get => _explicitNullValueOperation; set { _explicitNullValueOperation = value; AdditionalData?.Remove("operation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operation"); else _explicitNullProperties?.Remove("operation"); } }
-        private string _explicitNullValueOperation = default!;
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreateEndUserEvmSwapRule CreateEndUserEvmSwapRule { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRule"/> and sets the default values.
-        /// </summary>
-        public MatchedPolicyRuleRule()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PrepareUserOperationRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PrepareUserOperationRule? PrepareUserOperationRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PrepareUserOperationRule PrepareUserOperationRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmAssetRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmAssetRule? SendEndUserEvmAssetRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmAssetRule SendEndUserEvmAssetRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmTransactionRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmTransactionRule? SendEndUserEvmTransactionRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmTransactionRule SendEndUserEvmTransactionRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserOperationRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserOperationRule? SendEndUserOperationRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserOperationRule SendEndUserOperationRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolAssetRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolAssetRule? SendEndUserSolAssetRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolAssetRule SendEndUserSolAssetRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolTransactionRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolTransactionRule? SendEndUserSolTransactionRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolTransactionRule SendEndUserSolTransactionRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEvmTransactionRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEvmTransactionRule? SendEvmTransactionRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEvmTransactionRule SendEvmTransactionRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendSolTransactionRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendSolTransactionRule? SendSolTransactionRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendSolTransactionRule SendSolTransactionRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendUserOperationRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendUserOperationRule? SendUserOperationRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendUserOperationRule SendUserOperationRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmHashRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmHashRule? SignEndUserEvmHashRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmHashRule SignEndUserEvmHashRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmMessageRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmMessageRule? SignEndUserEvmMessageRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmMessageRule SignEndUserEvmMessageRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTransactionRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTransactionRule? SignEndUserEvmTransactionRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTransactionRule SignEndUserEvmTransactionRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTypedDataRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTypedDataRule? SignEndUserEvmTypedDataRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTypedDataRule SignEndUserEvmTypedDataRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolMessageRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolMessageRule? SignEndUserSolMessageRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolMessageRule SignEndUserSolMessageRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolTransactionRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolTransactionRule? SignEndUserSolTransactionRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolTransactionRule SignEndUserSolTransactionRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmHashRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmHashRule? SignEvmHashRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmHashRule SignEvmHashRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmMessageRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmMessageRule? SignEvmMessageRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmMessageRule SignEvmMessageRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTransactionRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTransactionRule? SignEvmTransactionRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTransactionRule SignEvmTransactionRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTypedDataRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTypedDataRule? SignEvmTypedDataRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTypedDataRule SignEvmTypedDataRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolMessageRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolMessageRule? SignSolMessageRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolMessageRule SignSolMessageRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolTransactionRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolTransactionRule? SignSolTransactionRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolTransactionRule SignSolTransactionRule { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferRule"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferRule? TransferRule { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferRule TransferRule { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -50,32 +211,175 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("operation")?.GetStringValue();
-            return mappingValue switch
+            var result = new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRule();
+            if("createEndUserEvmSwap".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
-                "createEndUserEvmSwap" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf22Variant(),
-                "prepareUserOperation" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf9Variant(),
-                "sendEndUserEvmAsset" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf19Variant(),
-                "sendEndUserEvmTransaction" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf12Variant(),
-                "sendEndUserOperation" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf21Variant(),
-                "sendEndUserSolAsset" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf20Variant(),
-                "sendEndUserSolTransaction" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf17Variant(),
-                "sendEvmTransaction" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf2Variant(),
-                "sendSolTransaction" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf6Variant(),
-                "sendUserOperation" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf10Variant(),
-                "signEndUserEvmHash" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf15Variant(),
-                "signEndUserEvmMessage" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf13Variant(),
-                "signEndUserEvmTransaction" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf11Variant(),
-                "signEndUserEvmTypedData" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf14Variant(),
-                "signEndUserSolMessage" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf18Variant(),
-                "signEndUserSolTransaction" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf16Variant(),
-                "signEvmHash" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf8Variant(),
-                "signEvmMessage" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf3Variant(),
-                "signEvmTransaction" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf1Variant(),
-                "signEvmTypedData" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf4Variant(),
-                "signSolMessage" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf7Variant(),
-                "signSolTransaction" => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRuleOneOf5Variant(),
-                _ => new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.MatchedPolicyRuleRule(),
-            };
+                
+            }
+            else if("prepareUserOperation".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("sendEndUserEvmAsset".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("sendEndUserEvmTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("sendEndUserOperation".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("sendEndUserSolAsset".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("sendEndUserSolTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("sendEvmTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("sendSolTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("sendUserOperation".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signEndUserEvmHash".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signEndUserEvmMessage".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signEndUserEvmTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signEndUserEvmTypedData".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signEndUserSolMessage".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signEndUserSolTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signEvmHash".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signEvmMessage".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signEvmTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signEvmTypedData".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signSolMessage".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("signSolTransaction".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("transfer".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            
+            var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6351(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5993(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6323(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6408(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6486(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6043(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6468(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6302(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5518(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6112(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6192(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5812(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6171(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6216(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6156(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6270(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5916(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6246(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5769(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5874(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema5845(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema1160(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7482(unionPayload) } : null;
+            bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
+            bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
+            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
+            bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
+            bool? matchesUnionBranch4 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![4] : (bool?)false;
+            bool? matchesUnionBranch5 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![5] : (bool?)false;
+            bool? matchesUnionBranch6 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![6] : (bool?)false;
+            bool? matchesUnionBranch7 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![7] : (bool?)false;
+            bool? matchesUnionBranch8 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![8] : (bool?)false;
+            bool? matchesUnionBranch9 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![9] : (bool?)false;
+            bool? matchesUnionBranch10 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![10] : (bool?)false;
+            bool? matchesUnionBranch11 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![11] : (bool?)false;
+            bool? matchesUnionBranch12 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![12] : (bool?)false;
+            bool? matchesUnionBranch13 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![13] : (bool?)false;
+            bool? matchesUnionBranch14 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![14] : (bool?)false;
+            bool? matchesUnionBranch15 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![15] : (bool?)false;
+            bool? matchesUnionBranch16 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![16] : (bool?)false;
+            bool? matchesUnionBranch17 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![17] : (bool?)false;
+            bool? matchesUnionBranch18 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![18] : (bool?)false;
+            bool? matchesUnionBranch19 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![19] : (bool?)false;
+            bool? matchesUnionBranch20 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![20] : (bool?)false;
+            bool? matchesUnionBranch21 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![21] : (bool?)false;
+            bool? matchesUnionBranch22 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![22] : (bool?)false;
+            int matchingUnionBranches = 0;
+            if (matchesUnionBranch0 != false) matchingUnionBranches++;
+            if (matchesUnionBranch1 != false) matchingUnionBranches++;
+            if (matchesUnionBranch2 != false) matchingUnionBranches++;
+            if (matchesUnionBranch3 != false) matchingUnionBranches++;
+            if (matchesUnionBranch4 != false) matchingUnionBranches++;
+            if (matchesUnionBranch5 != false) matchingUnionBranches++;
+            if (matchesUnionBranch6 != false) matchingUnionBranches++;
+            if (matchesUnionBranch7 != false) matchingUnionBranches++;
+            if (matchesUnionBranch8 != false) matchingUnionBranches++;
+            if (matchesUnionBranch9 != false) matchingUnionBranches++;
+            if (matchesUnionBranch10 != false) matchingUnionBranches++;
+            if (matchesUnionBranch11 != false) matchingUnionBranches++;
+            if (matchesUnionBranch12 != false) matchingUnionBranches++;
+            if (matchesUnionBranch13 != false) matchingUnionBranches++;
+            if (matchesUnionBranch14 != false) matchingUnionBranches++;
+            if (matchesUnionBranch15 != false) matchingUnionBranches++;
+            if (matchesUnionBranch16 != false) matchingUnionBranches++;
+            if (matchesUnionBranch17 != false) matchingUnionBranches++;
+            if (matchesUnionBranch18 != false) matchingUnionBranches++;
+            if (matchesUnionBranch19 != false) matchingUnionBranches++;
+            if (matchesUnionBranch20 != false) matchingUnionBranches++;
+            if (matchesUnionBranch21 != false) matchingUnionBranches++;
+            if (matchesUnionBranch22 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.CreateEndUserEvmSwapRule == null && result.PrepareUserOperationRule == null && result.SendEndUserEvmAssetRule == null && result.SendEndUserEvmTransactionRule == null && result.SendEndUserOperationRule == null && result.SendEndUserSolAssetRule == null && result.SendEndUserSolTransactionRule == null && result.SendEvmTransactionRule == null && result.SendSolTransactionRule == null && result.SendUserOperationRule == null && result.SignEndUserEvmHashRule == null && result.SignEndUserEvmMessageRule == null && result.SignEndUserEvmTransactionRule == null && result.SignEndUserEvmTypedDataRule == null && result.SignEndUserSolMessageRule == null && result.SignEndUserSolTransactionRule == null && result.SignEvmHashRule == null && result.SignEvmMessageRule == null && result.SignEvmTransactionRule == null && result.SignEvmTypedDataRule == null && result.SignSolMessageRule == null && result.SignSolTransactionRule == null && result.TransferRule == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.SignEvmTransactionRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTransactionRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.SendEvmTransactionRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEvmTransactionRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.SignEvmMessageRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmMessageRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.SignEvmTypedDataRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTypedDataRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.SignSolTransactionRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolTransactionRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.SendSolTransactionRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendSolTransactionRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch6 == true && matchingUnionBranches == 1) result.SignSolMessageRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolMessageRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch7 == true && matchingUnionBranches == 1) result.SignEvmHashRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmHashRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch8 == true && matchingUnionBranches == 1) result.PrepareUserOperationRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PrepareUserOperationRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch9 == true && matchingUnionBranches == 1) result.SendUserOperationRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendUserOperationRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch10 == true && matchingUnionBranches == 1) result.SignEndUserEvmTransactionRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTransactionRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch11 == true && matchingUnionBranches == 1) result.SendEndUserEvmTransactionRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmTransactionRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch12 == true && matchingUnionBranches == 1) result.SignEndUserEvmMessageRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmMessageRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch13 == true && matchingUnionBranches == 1) result.SignEndUserEvmTypedDataRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTypedDataRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch14 == true && matchingUnionBranches == 1) result.SignEndUserEvmHashRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmHashRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch15 == true && matchingUnionBranches == 1) result.SignEndUserSolTransactionRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolTransactionRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch16 == true && matchingUnionBranches == 1) result.SendEndUserSolTransactionRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolTransactionRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch17 == true && matchingUnionBranches == 1) result.SignEndUserSolMessageRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolMessageRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch18 == true && matchingUnionBranches == 1) result.SendEndUserEvmAssetRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmAssetRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch19 == true && matchingUnionBranches == 1) result.SendEndUserSolAssetRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolAssetRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch20 == true && matchingUnionBranches == 1) result.SendEndUserOperationRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserOperationRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch21 == true && matchingUnionBranches == 1) result.CreateEndUserEvmSwapRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreateEndUserEvmSwapRule(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch22 == true && matchingUnionBranches == 1) result.TransferRule = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferRule(), parseNode);
+            if (result.CreateEndUserEvmSwapRule == null && result.PrepareUserOperationRule == null && result.SendEndUserEvmAssetRule == null && result.SendEndUserEvmTransactionRule == null && result.SendEndUserOperationRule == null && result.SendEndUserSolAssetRule == null && result.SendEndUserSolTransactionRule == null && result.SendEvmTransactionRule == null && result.SendSolTransactionRule == null && result.SendUserOperationRule == null && result.SignEndUserEvmHashRule == null && result.SignEndUserEvmMessageRule == null && result.SignEndUserEvmTransactionRule == null && result.SignEndUserEvmTypedDataRule == null && result.SignEndUserSolMessageRule == null && result.SignEndUserSolTransactionRule == null && result.SignEvmHashRule == null && result.SignEvmMessageRule == null && result.SignEvmTransactionRule == null && result.SignEvmTypedDataRule == null && result.SignSolMessageRule == null && result.SignSolTransactionRule == null && result.TransferRule == null) result.UnrecognizedValue = unionPayload;
+return result;
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -83,10 +387,101 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
+
+            if(CreateEndUserEvmSwapRule != null)
             {
-                { "operation", n => { Operation = n.GetStringValue(); } },
-            };
+                return CreateEndUserEvmSwapRule.GetFieldDeserializers();
+            }
+            else if(PrepareUserOperationRule != null)
+            {
+                return PrepareUserOperationRule.GetFieldDeserializers();
+            }
+            else if(SendEndUserEvmAssetRule != null)
+            {
+                return SendEndUserEvmAssetRule.GetFieldDeserializers();
+            }
+            else if(SendEndUserEvmTransactionRule != null)
+            {
+                return SendEndUserEvmTransactionRule.GetFieldDeserializers();
+            }
+            else if(SendEndUserOperationRule != null)
+            {
+                return SendEndUserOperationRule.GetFieldDeserializers();
+            }
+            else if(SendEndUserSolAssetRule != null)
+            {
+                return SendEndUserSolAssetRule.GetFieldDeserializers();
+            }
+            else if(SendEndUserSolTransactionRule != null)
+            {
+                return SendEndUserSolTransactionRule.GetFieldDeserializers();
+            }
+            else if(SendEvmTransactionRule != null)
+            {
+                return SendEvmTransactionRule.GetFieldDeserializers();
+            }
+            else if(SendSolTransactionRule != null)
+            {
+                return SendSolTransactionRule.GetFieldDeserializers();
+            }
+            else if(SendUserOperationRule != null)
+            {
+                return SendUserOperationRule.GetFieldDeserializers();
+            }
+            else if(SignEndUserEvmHashRule != null)
+            {
+                return SignEndUserEvmHashRule.GetFieldDeserializers();
+            }
+            else if(SignEndUserEvmMessageRule != null)
+            {
+                return SignEndUserEvmMessageRule.GetFieldDeserializers();
+            }
+            else if(SignEndUserEvmTransactionRule != null)
+            {
+                return SignEndUserEvmTransactionRule.GetFieldDeserializers();
+            }
+            else if(SignEndUserEvmTypedDataRule != null)
+            {
+                return SignEndUserEvmTypedDataRule.GetFieldDeserializers();
+            }
+            else if(SignEndUserSolMessageRule != null)
+            {
+                return SignEndUserSolMessageRule.GetFieldDeserializers();
+            }
+            else if(SignEndUserSolTransactionRule != null)
+            {
+                return SignEndUserSolTransactionRule.GetFieldDeserializers();
+            }
+            else if(SignEvmHashRule != null)
+            {
+                return SignEvmHashRule.GetFieldDeserializers();
+            }
+            else if(SignEvmMessageRule != null)
+            {
+                return SignEvmMessageRule.GetFieldDeserializers();
+            }
+            else if(SignEvmTransactionRule != null)
+            {
+                return SignEvmTransactionRule.GetFieldDeserializers();
+            }
+            else if(SignEvmTypedDataRule != null)
+            {
+                return SignEvmTypedDataRule.GetFieldDeserializers();
+            }
+            else if(SignSolMessageRule != null)
+            {
+                return SignSolMessageRule.GetFieldDeserializers();
+            }
+            else if(SignSolTransactionRule != null)
+            {
+                return SignSolTransactionRule.GetFieldDeserializers();
+            }
+            else if(TransferRule != null)
+            {
+                return TransferRule.GetFieldDeserializers();
+            }
+            return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
         /// Serializes information the current object
@@ -94,10 +489,172 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.Models
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
+            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
+            if (CreateEndUserEvmSwapRule == null && PrepareUserOperationRule == null && SendEndUserEvmAssetRule == null && SendEndUserEvmTransactionRule == null && SendEndUserOperationRule == null && SendEndUserSolAssetRule == null && SendEndUserSolTransactionRule == null && SendEvmTransactionRule == null && SendSolTransactionRule == null && SendUserOperationRule == null && SignEndUserEvmHashRule == null && SignEndUserEvmMessageRule == null && SignEndUserEvmTransactionRule == null && SignEndUserEvmTypedDataRule == null && SignEndUserSolMessageRule == null && SignEndUserSolTransactionRule == null && SignEvmHashRule == null && SignEvmMessageRule == null && SignEvmTransactionRule == null && SignEvmTypedDataRule == null && SignSolMessageRule == null && SignSolTransactionRule == null && TransferRule == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            int selectedUnionBranches = 0;
+            if (CreateEndUserEvmSwapRule != null) selectedUnionBranches++;
+            if (PrepareUserOperationRule != null) selectedUnionBranches++;
+            if (SendEndUserEvmAssetRule != null) selectedUnionBranches++;
+            if (SendEndUserEvmTransactionRule != null) selectedUnionBranches++;
+            if (SendEndUserOperationRule != null) selectedUnionBranches++;
+            if (SendEndUserSolAssetRule != null) selectedUnionBranches++;
+            if (SendEndUserSolTransactionRule != null) selectedUnionBranches++;
+            if (SendEvmTransactionRule != null) selectedUnionBranches++;
+            if (SendSolTransactionRule != null) selectedUnionBranches++;
+            if (SendUserOperationRule != null) selectedUnionBranches++;
+            if (SignEndUserEvmHashRule != null) selectedUnionBranches++;
+            if (SignEndUserEvmMessageRule != null) selectedUnionBranches++;
+            if (SignEndUserEvmTransactionRule != null) selectedUnionBranches++;
+            if (SignEndUserEvmTypedDataRule != null) selectedUnionBranches++;
+            if (SignEndUserSolMessageRule != null) selectedUnionBranches++;
+            if (SignEndUserSolTransactionRule != null) selectedUnionBranches++;
+            if (SignEvmHashRule != null) selectedUnionBranches++;
+            if (SignEvmMessageRule != null) selectedUnionBranches++;
+            if (SignEvmTransactionRule != null) selectedUnionBranches++;
+            if (SignEvmTypedDataRule != null) selectedUnionBranches++;
+            if (SignSolMessageRule != null) selectedUnionBranches++;
+            if (SignSolTransactionRule != null) selectedUnionBranches++;
+            if (TransferRule != null) selectedUnionBranches++;
+            if (CreateEndUserEvmSwapRule != null && selectedUnionBranches == 1) { if (CreateEndUserEvmSwapRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CreateEndUserEvmSwapRule); return; }
+            if (PrepareUserOperationRule != null && selectedUnionBranches == 1) { if (PrepareUserOperationRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, PrepareUserOperationRule); return; }
+            if (SendEndUserEvmAssetRule != null && selectedUnionBranches == 1) { if (SendEndUserEvmAssetRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SendEndUserEvmAssetRule); return; }
+            if (SendEndUserEvmTransactionRule != null && selectedUnionBranches == 1) { if (SendEndUserEvmTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SendEndUserEvmTransactionRule); return; }
+            if (SendEndUserOperationRule != null && selectedUnionBranches == 1) { if (SendEndUserOperationRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SendEndUserOperationRule); return; }
+            if (SendEndUserSolAssetRule != null && selectedUnionBranches == 1) { if (SendEndUserSolAssetRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SendEndUserSolAssetRule); return; }
+            if (SendEndUserSolTransactionRule != null && selectedUnionBranches == 1) { if (SendEndUserSolTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SendEndUserSolTransactionRule); return; }
+            if (SendEvmTransactionRule != null && selectedUnionBranches == 1) { if (SendEvmTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SendEvmTransactionRule); return; }
+            if (SendSolTransactionRule != null && selectedUnionBranches == 1) { if (SendSolTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SendSolTransactionRule); return; }
+            if (SendUserOperationRule != null && selectedUnionBranches == 1) { if (SendUserOperationRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SendUserOperationRule); return; }
+            if (SignEndUserEvmHashRule != null && selectedUnionBranches == 1) { if (SignEndUserEvmHashRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignEndUserEvmHashRule); return; }
+            if (SignEndUserEvmMessageRule != null && selectedUnionBranches == 1) { if (SignEndUserEvmMessageRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignEndUserEvmMessageRule); return; }
+            if (SignEndUserEvmTransactionRule != null && selectedUnionBranches == 1) { if (SignEndUserEvmTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignEndUserEvmTransactionRule); return; }
+            if (SignEndUserEvmTypedDataRule != null && selectedUnionBranches == 1) { if (SignEndUserEvmTypedDataRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignEndUserEvmTypedDataRule); return; }
+            if (SignEndUserSolMessageRule != null && selectedUnionBranches == 1) { if (SignEndUserSolMessageRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignEndUserSolMessageRule); return; }
+            if (SignEndUserSolTransactionRule != null && selectedUnionBranches == 1) { if (SignEndUserSolTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignEndUserSolTransactionRule); return; }
+            if (SignEvmHashRule != null && selectedUnionBranches == 1) { if (SignEvmHashRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignEvmHashRule); return; }
+            if (SignEvmMessageRule != null && selectedUnionBranches == 1) { if (SignEvmMessageRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignEvmMessageRule); return; }
+            if (SignEvmTransactionRule != null && selectedUnionBranches == 1) { if (SignEvmTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignEvmTransactionRule); return; }
+            if (SignEvmTypedDataRule != null && selectedUnionBranches == 1) { if (SignEvmTypedDataRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignEvmTypedDataRule); return; }
+            if (SignSolMessageRule != null && selectedUnionBranches == 1) { if (SignSolMessageRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignSolMessageRule); return; }
+            if (SignSolTransactionRule != null && selectedUnionBranches == 1) { if (SignSolTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SignSolTransactionRule); return; }
+            if (TransferRule != null && selectedUnionBranches == 1) { if (TransferRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TransferRule); return; }
+
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("operation", Operation);
-            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
-            writer.WriteAdditionalData(AdditionalData);
+            if(CreateEndUserEvmSwapRule != null)
+            {
+                if (CreateEndUserEvmSwapRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.CreateEndUserEvmSwapRule>(null, CreateEndUserEvmSwapRule);
+            }
+            else if(PrepareUserOperationRule != null)
+            {
+                if (PrepareUserOperationRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.PrepareUserOperationRule>(null, PrepareUserOperationRule);
+            }
+            else if(SendEndUserEvmAssetRule != null)
+            {
+                if (SendEndUserEvmAssetRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmAssetRule>(null, SendEndUserEvmAssetRule);
+            }
+            else if(SendEndUserEvmTransactionRule != null)
+            {
+                if (SendEndUserEvmTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserEvmTransactionRule>(null, SendEndUserEvmTransactionRule);
+            }
+            else if(SendEndUserOperationRule != null)
+            {
+                if (SendEndUserOperationRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserOperationRule>(null, SendEndUserOperationRule);
+            }
+            else if(SendEndUserSolAssetRule != null)
+            {
+                if (SendEndUserSolAssetRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolAssetRule>(null, SendEndUserSolAssetRule);
+            }
+            else if(SendEndUserSolTransactionRule != null)
+            {
+                if (SendEndUserSolTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEndUserSolTransactionRule>(null, SendEndUserSolTransactionRule);
+            }
+            else if(SendEvmTransactionRule != null)
+            {
+                if (SendEvmTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendEvmTransactionRule>(null, SendEvmTransactionRule);
+            }
+            else if(SendSolTransactionRule != null)
+            {
+                if (SendSolTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendSolTransactionRule>(null, SendSolTransactionRule);
+            }
+            else if(SendUserOperationRule != null)
+            {
+                if (SendUserOperationRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SendUserOperationRule>(null, SendUserOperationRule);
+            }
+            else if(SignEndUserEvmHashRule != null)
+            {
+                if (SignEndUserEvmHashRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmHashRule>(null, SignEndUserEvmHashRule);
+            }
+            else if(SignEndUserEvmMessageRule != null)
+            {
+                if (SignEndUserEvmMessageRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmMessageRule>(null, SignEndUserEvmMessageRule);
+            }
+            else if(SignEndUserEvmTransactionRule != null)
+            {
+                if (SignEndUserEvmTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTransactionRule>(null, SignEndUserEvmTransactionRule);
+            }
+            else if(SignEndUserEvmTypedDataRule != null)
+            {
+                if (SignEndUserEvmTypedDataRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserEvmTypedDataRule>(null, SignEndUserEvmTypedDataRule);
+            }
+            else if(SignEndUserSolMessageRule != null)
+            {
+                if (SignEndUserSolMessageRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolMessageRule>(null, SignEndUserSolMessageRule);
+            }
+            else if(SignEndUserSolTransactionRule != null)
+            {
+                if (SignEndUserSolTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEndUserSolTransactionRule>(null, SignEndUserSolTransactionRule);
+            }
+            else if(SignEvmHashRule != null)
+            {
+                if (SignEvmHashRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmHashRule>(null, SignEvmHashRule);
+            }
+            else if(SignEvmMessageRule != null)
+            {
+                if (SignEvmMessageRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmMessageRule>(null, SignEvmMessageRule);
+            }
+            else if(SignEvmTransactionRule != null)
+            {
+                if (SignEvmTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTransactionRule>(null, SignEvmTransactionRule);
+            }
+            else if(SignEvmTypedDataRule != null)
+            {
+                if (SignEvmTypedDataRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignEvmTypedDataRule>(null, SignEvmTypedDataRule);
+            }
+            else if(SignSolMessageRule != null)
+            {
+                if (SignSolMessageRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolMessageRule>(null, SignSolMessageRule);
+            }
+            else if(SignSolTransactionRule != null)
+            {
+                if (SignSolTransactionRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.SignSolTransactionRule>(null, SignSolTransactionRule);
+            }
+            else if(TransferRule != null)
+            {
+                if (TransferRule is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.TransferRule>(null, TransferRule);
+            }
         }
     }
 }

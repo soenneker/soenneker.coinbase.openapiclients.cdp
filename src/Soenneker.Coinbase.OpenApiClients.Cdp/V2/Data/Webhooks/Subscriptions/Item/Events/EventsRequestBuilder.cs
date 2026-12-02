@@ -34,7 +34,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.Data.Webhooks.Subscriptions.I
         {
         }
         /// <summary>
-        /// Retrieve webhook event delivery attempts for a specific subscription.Returns event deliveries in descending order by creation time (newest first),including delivery status, retry count, and response details.### Use Cases- Debug webhook delivery failures and inspect response codes- Monitor delivery status and retry counts- Audit event delivery history for a subscription- Verify that expected events were sent to webhook URLs### FilteringUse optional query parameters to narrow results:- `eventId` — find a specific event by ID- `minCreatedAt` / `maxCreatedAt` — filter by time range- `eventTypeNames` — filter by event type (comma-separated)**Note:** Results are limited to the 50 most recent events (newest first). No pagination is supported.
+        /// **Deprecation Notice:** This endpoint is deprecated in favor of `GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches`.Use `GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches` for a richer history of events delivered to a webhook subscription.Retrieve webhook event delivery attempts for a specific subscription.Returns event deliveries in descending order by creation time (newest first),including delivery status, retry count, and response details.### Use Cases- Debug webhook delivery failures and inspect response codes- Monitor delivery status and retry counts- Audit event delivery history for a subscription- Verify that expected events were sent to webhook URLs### FilteringUse optional query parameters to narrow results:- `eventId` — find a specific event by ID- `minCreatedAt` / `maxCreatedAt` — filter by time range- `eventTypeNames` — filter by event type (comma-separated)**Note:** Results are limited to the 50 most recent events (newest first). No pagination is supported.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.WebhookEventListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -44,6 +44,7 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.Data.Webhooks.Subscriptions.I
         /// <exception cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Error">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Error">When receiving a 429 status code</exception>
         /// <exception cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.Error">When receiving a 500 status code</exception>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.WebhookEventListResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Data.Webhooks.Subscriptions.Item.Events.EventsRequestBuilder.EventsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -67,10 +68,11 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.Data.Webhooks.Subscriptions.I
             return await RequestAdapter.SendAsync<global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.WebhookEventListResponse>(requestInfo, global::Soenneker.Coinbase.OpenApiClients.Cdp.Models.WebhookEventListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieve webhook event delivery attempts for a specific subscription.Returns event deliveries in descending order by creation time (newest first),including delivery status, retry count, and response details.### Use Cases- Debug webhook delivery failures and inspect response codes- Monitor delivery status and retry counts- Audit event delivery history for a subscription- Verify that expected events were sent to webhook URLs### FilteringUse optional query parameters to narrow results:- `eventId` — find a specific event by ID- `minCreatedAt` / `maxCreatedAt` — filter by time range- `eventTypeNames` — filter by event type (comma-separated)**Note:** Results are limited to the 50 most recent events (newest first). No pagination is supported.
+        /// **Deprecation Notice:** This endpoint is deprecated in favor of `GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches`.Use `GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches` for a richer history of events delivered to a webhook subscription.Retrieve webhook event delivery attempts for a specific subscription.Returns event deliveries in descending order by creation time (newest first),including delivery status, retry count, and response details.### Use Cases- Debug webhook delivery failures and inspect response codes- Monitor delivery status and retry counts- Audit event delivery history for a subscription- Verify that expected events were sent to webhook URLs### FilteringUse optional query parameters to narrow results:- `eventId` — find a specific event by ID- `minCreatedAt` / `maxCreatedAt` — filter by time range- `eventTypeNames` — filter by event type (comma-separated)**Note:** Results are limited to the 50 most recent events (newest first). No pagination is supported.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Data.Webhooks.Subscriptions.Item.Events.EventsRequestBuilder.EventsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -90,12 +92,13 @@ namespace Soenneker.Coinbase.OpenApiClients.Cdp.V2.Data.Webhooks.Subscriptions.I
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Data.Webhooks.Subscriptions.Item.Events.EventsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("")]
         public global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Data.Webhooks.Subscriptions.Item.Events.EventsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Coinbase.OpenApiClients.Cdp.V2.Data.Webhooks.Subscriptions.Item.Events.EventsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieve webhook event delivery attempts for a specific subscription.Returns event deliveries in descending order by creation time (newest first),including delivery status, retry count, and response details.### Use Cases- Debug webhook delivery failures and inspect response codes- Monitor delivery status and retry counts- Audit event delivery history for a subscription- Verify that expected events were sent to webhook URLs### FilteringUse optional query parameters to narrow results:- `eventId` — find a specific event by ID- `minCreatedAt` / `maxCreatedAt` — filter by time range- `eventTypeNames` — filter by event type (comma-separated)**Note:** Results are limited to the 50 most recent events (newest first). No pagination is supported.
+        /// **Deprecation Notice:** This endpoint is deprecated in favor of `GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches`.Use `GET /v2/data/webhooks/subscriptions/{subscriptionId}/matches` for a richer history of events delivered to a webhook subscription.Retrieve webhook event delivery attempts for a specific subscription.Returns event deliveries in descending order by creation time (newest first),including delivery status, retry count, and response details.### Use Cases- Debug webhook delivery failures and inspect response codes- Monitor delivery status and retry counts- Audit event delivery history for a subscription- Verify that expected events were sent to webhook URLs### FilteringUse optional query parameters to narrow results:- `eventId` — find a specific event by ID- `minCreatedAt` / `maxCreatedAt` — filter by time range- `eventTypeNames` — filter by event type (comma-separated)**Note:** Results are limited to the 50 most recent events (newest first). No pagination is supported.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EventsRequestBuilderGetQueryParameters 
