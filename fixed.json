@@ -29039,7 +29039,6 @@
         ],
         "type": "string",
         "description": "The code that indicates the type of error that occurred. These error codes can be used to determine how to handle the error.",
-        "example": "invalid_request",
         "x-error-instructions": {
           "incompatible_event_types": "The \u0060eventTypes\u0060 in a webhook subscription belong to different scopes that cannot be combined in a single subscription.\n\n**Steps to resolve:**\n1. Group \u0060eventTypes\u0060 by compatible label requirements.\n2. Create a separate webhook subscription for each group.",
           "invalid_webhook_headers": "One or more custom webhook target headers have invalid names or values, duplicate names with different capitalization, or names reserved for delivery metadata and HTTP routing.\n\n**Steps to resolve:**\n1. Check \u0060target.headers\u0060 for invalid names, values, and case-insensitive duplicates.\n2. Remove blocked headers such as \u0060Cookie\u0060, \u0060Host\u0060, and \u0060X-Webhook-*\u0060, then retry.",
@@ -29147,6 +29146,7 @@
           "mandate_invalid_status": "This error occurs when the mandate\u0027s status does not satisfy the operation,\nand a more specific code does not apply. \u0060errorMessage\u0060 names the status the\noperation expected.\n\nCheck the specific codes first: \u0060mandate_canceled\u0060, \u0060mandate_revoked\u0060,\n\u0060mandate_expired\u0060, and \u0060mandate_action_pending\u0060.\n\nApprove a mandate and get wallet approval options require \u0060created\u0060 or\n\u0060approval_failed\u0060 after those checks. \u0060approval_succeeded\u0060,\n\u0060revocation_failed\u0060, and any other remaining status return this. Authorize a\npayment session requires \u0060approval_succeeded\u0060.\nRevoke a mandate and get wallet revocation options return this when\n\u0060approvedAt\u0060 was never set, so no spending allowance exists. That is separate\nfrom \u0060mandate_revoked\u0060, which applies only after \u0060revokedAt\u0060 is set.\n\n**Steps to resolve:**\n1. Read \u0060errorMessage\u0060 for the status this operation requires\n2. Move the mandate to that status, or create a new mandate",
           "policy_not_applicable": "This error occurs when a policy cannot be applied to the requested resource. For example, applying a policy to an account fails when the policy does not exist, belongs to another Entity, does not have scope \u0060account\u0060, or has no custodial rules.\n\n**Steps to resolve:**\n1. Read \u0060errorMessage\u0060 to see which requirement failed.\n2. Fix the policy or choose a resource that supports it, then retry."
         },
+        "example": "invalid_request",
         "x-ms-enum": {
           "name": "ErrorType",
           "modelAsString": false,
@@ -29591,7 +29591,6 @@
         ],
         "type": "string",
         "description": "The name of a capability. Capabilities represent granular functional permissions\nthat determine what actions a customer can perform. Each capability must be\nexplicitly requested before use.\n",
-        "example": "custodyCrypto",
         "x-enum-varnames": [
           "CustodyCrypto",
           "CustodyFiat",
@@ -29602,6 +29601,7 @@
           "TransferFiat",
           "TransferStablecoin"
         ],
+        "example": "custodyCrypto",
         "x-ms-enum": {
           "name": "CapabilityName",
           "modelAsString": false,
@@ -29906,10 +29906,10 @@
         ],
         "type": "string",
         "description": "The type of the customer. Required on create; accepted but ignored on update.\n",
-        "example": "individual",
         "x-enum-varnames": [
           "CustomerTypeIndividual"
         ],
+        "example": "individual",
         "x-ms-enum": {
           "name": "CustomerType",
           "modelAsString": false,
@@ -30658,12 +30658,12 @@
           }
         },
         "description": "Routes deposited funds to an external onchain address.",
+        "x-audience": "public",
         "example": {
           "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "network": "base",
           "asset": "usdc"
-        },
-        "x-audience": "public"
+        }
       },
       "DepositDestinationTarget": {
         "oneOf": [
@@ -30737,8 +30737,8 @@
             "pattern": "^[0-9]{4,17}$",
             "type": "string",
             "description": "The bank account number.",
-            "example": "123456789",
-            "x-audience": "public"
+            "x-audience": "public",
+            "example": "123456789"
           },
           "bankAddress": {
             "type": "string",
@@ -30862,13 +30862,13 @@
         ],
         "type": "string",
         "description": "The current status of the transfer, indicating what action you need to take next. Required when validateOnly is false.",
-        "example": "quoted",
         "x-enum-descriptions": [
           "Transfer was created with \u0060execute: true\u0060, but is momentarily being quoted before executing _or_ the transfer was created with \u0060execute: false\u0060. It can be executed by calling \u0060/v2/transfers/{transferId}/execute\u0060 with \u0060execute: true\u0060.",
           "Transfer is executing after being quoted. No action needed - monitor progress via the transfers webhook.",
           "Transfer completed successfully.",
           "Transfer failed. See \u0060failureReason\u0060 for details."
         ],
+        "example": "quoted",
         "x-ms-enum": {
           "name": "TransferStatus",
           "modelAsString": false,
@@ -30984,13 +30984,13 @@
           }
         },
         "description": "The originating ACH deposit details for the transfer source. Present when funds were deposited via ACH into a deposit destination.",
+        "x-audience": "public",
         "example": {
           "currency": "usd",
           "companyName": "Acme Corp",
           "companyEntryDescription": "PAYROLL",
           "individualIdentificationNumber": "JANE DOE"
-        },
-        "x-audience": "public"
+        }
       },
       "FedwireDepositSource": {
         "title": "Fedwire Deposit Source",
@@ -31043,6 +31043,7 @@
           }
         },
         "description": "The originating Fedwire deposit details for the transfer source. Present when funds were deposited via Fedwire into a deposit destination. Sender details (\u0060omad\u0060, \u0060accountNumber\u0060, \u0060originatorName\u0060, and \u0060originatorToBeneficiary\u0060) are not captured for entity-owned Fedwire deposits: the first three are returned empty and \u0060originatorToBeneficiary\u0060 may be absent. Match those deposits by deposit destination and reference code rather than by sender.",
+        "x-audience": "public",
         "example": {
           "currency": "usd",
           "omad": "20240101MMQFMP2P000001",
@@ -31052,8 +31053,7 @@
             "Invoice 1234",
             "Payment for services rendered"
           ]
-        },
-        "x-audience": "public"
+        }
       },
       "TransferSource": {
         "oneOf": [
@@ -31074,7 +31074,8 @@
           }
         ],
         "description": "The source of the transfer.",
-        "x-oneof-no-discriminator": "Field-presence union: each variant is identified by its own required fields; the account and deposit-source variants share no discriminator property."
+        "x-oneof-no-discriminator": "Field-presence union: each variant is identified by its own required fields; the account and deposit-source variants share no discriminator property.",
+        "example": {}
       },
       "EmailInstrument": {
         "title": "Email Instrument",
@@ -31121,7 +31122,8 @@
             "$ref": "#/components/schemas/EmailInstrument"
           }
         ],
-        "description": "The target of the transfer."
+        "description": "The target of the transfer.",
+        "example": {}
       },
       "TransferExchangeRate": {
         "required": [
@@ -31271,7 +31273,6 @@
         ],
         "type": "string",
         "description": "A stable, machine-readable code indicating why the transfer reached the terminal \u0060failed\u0060 state. New values may be added over time, so clients should tolerate an unrecognized value by falling back to \u0060failureMessage\u0060. See the [failures reference](https://docs.cdp.coinbase.com/api-reference/v2/failures#transfers) for per-code detail, including retry guidance.",
-        "example": "insufficient_balance",
         "x-audience": "public",
         "x-enum-descriptions": [
           "A risk or compliance review rejected the transfer.",
@@ -31297,6 +31298,7 @@
           "capability_rejected": "The account is not permitted to move money this way, for example because it is restricted.\n\n**Steps to resolve:**\n1. Resolve the underlying restriction before attempting another transfer.\n2. Contact CDP support if you believe the restriction is incorrect.\n\n**Retryable:** No, until the restriction is lifted.",
           "generic_failure": "The transfer failed for a reason that has not been categorized into a specific failure code. This is the catch-all used when no more specific \u0060failureCode\u0060 applies; \u0060failureMessage\u0060 carries the available detail.\n\n**Steps to resolve:**\n1. Read \u0060failureMessage\u0060 for the specific reason.\n2. Contact CDP support with the \u0060transferId\u0060 and \u0060failureMessage\u0060 if the cause is unclear.\n\n**Retryable:** No. Do not retry the same transfer; if \u0060failureMessage\u0060 indicates a transient cause, create a new transfer instead."
         },
+        "example": "insufficient_balance",
         "x-ms-enum": {
           "name": "TransferFailureCode",
           "modelAsString": false,
@@ -31369,7 +31371,6 @@
         ],
         "type": "string",
         "description": "The status of a travel rule submission.",
-        "example": "incomplete",
         "x-enum-varnames": [
           "TravelRuleStatusIncomplete",
           "TravelRuleStatusCompleted"
@@ -31378,6 +31379,7 @@
           "Additional fields are required before the transfer can proceed.",
           "All requirements are satisfied and the transfer will proceed."
         ],
+        "example": "incomplete",
         "x-ms-enum": {
           "name": "TravelRuleStatus",
           "modelAsString": false,
@@ -31601,10 +31603,7 @@
           }
         },
         "description": "The source of the transfer.",
-        "example": {
-          "accountId": "account_af2937b0-9846-4fe7-bfe9-ccc22d935114",
-          "asset": "usdc"
-        }
+        "example": {}
       },
       "FinancialServiceProviderIdentifier": {
         "required": [
@@ -31623,11 +31622,11 @@
           }
         },
         "description": "Identifier for a financial service provider. The scheme in \u0060type\u0060 determines how \u0060value\u0060 is interpreted and validated.",
+        "x-audience": "public",
         "example": {
           "type": "lei",
           "value": "5493001KJTIIGC8Y1R17"
-        },
-        "x-audience": "public"
+        }
       },
       "TravelRuleOriginator": {
         "type": "object",
@@ -31644,8 +31643,8 @@
           "financialInstitution": {
             "type": "string",
             "description": "Name of the financial institution.\n\n\u003E **Deprecation Notice:** Superseded by \u0060financialServiceProvider\u0060. Accepted\n\u003E for backward compatibility; no removal date has been announced. Replacement:\n\u003E \u0060financialServiceProvider.name\u0060 with a typed \u0060identifier\u0060 \u2014 \u0060registry_id\u0060 on\n\u003E the beneficiary, \u0060registry_id\u0060 or \u0060lei\u0060 on the intermediary send originator.\n\u003E Do not send both fields for the same party.",
-            "example": "PayPal, Inc.",
-            "deprecated": true
+            "deprecated": true,
+            "example": "PayPal, Inc."
           },
           "financialServiceProvider": {
             "$ref": "#/components/schemas/TravelRulePartyFinancialServiceProvider"
@@ -31653,8 +31652,8 @@
           "accountNumber": {
             "type": "string",
             "description": "The originator\u0027s account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise.",
-            "example": "123456789",
-            "x-audience": "public"
+            "x-audience": "public",
+            "example": "123456789"
           },
           "virtualAssetServiceProvider": {
             "$ref": "#/components/schemas/TravelRuleOriginatorAllOf2VirtualAssetServiceProvider"
@@ -31685,8 +31684,8 @@
           "financialInstitution": {
             "type": "string",
             "description": "Name of the financial institution.\n\n\u003E **Deprecation Notice:** Superseded by \u0060financialServiceProvider\u0060. Accepted\n\u003E for backward compatibility; no removal date has been announced. Replacement:\n\u003E \u0060financialServiceProvider.name\u0060 with a typed \u0060identifier\u0060 \u2014 \u0060registry_id\u0060 on\n\u003E the beneficiary, \u0060registry_id\u0060 or \u0060lei\u0060 on the intermediary send originator.\n\u003E Do not send both fields for the same party.",
-            "example": "PayPal, Inc.",
-            "deprecated": true
+            "deprecated": true,
+            "example": "PayPal, Inc."
           },
           "financialServiceProvider": {
             "$ref": "#/components/schemas/TravelRulePartyFinancialServiceProvider"
@@ -31766,11 +31765,11 @@
           }
         },
         "description": "Information about the Virtual Asset Service Provider (VASP) for a deposit\ntravel rule submission.\n\n\u003E **Deprecation Notice:** Superseded by\n\u003E \u0060DepositTravelRuleOriginator.financialServiceProvider\u0060. Accepted for backward\n\u003E compatibility; no removal date has been announced. The deposit originator\n\u003E accepts \u0060identifier.type: registry_id\u0060 only, as a UUID; \u0060lei\u0060 is rejected. The\n\u003E legacy \u0060identifier\u0060 string is passed through unchanged and is not a substitute\n\u003E for a registry ID. Do not send this field and \u0060financialServiceProvider\u0060 for the\n\u003E same party.",
+        "deprecated": true,
         "example": {
           "identifier": "5493001KJTIIGC8Y1R17",
           "name": "Fidelity Digital Asset Services, LLC"
-        },
-        "deprecated": true
+        }
       },
       "DepositTravelRuleRequest": {
         "type": "object",
@@ -35498,6 +35497,7 @@
           }
         },
         "description": "Information about the end user\u0027s MFA enrollments.\n",
+        "x-audience": "public",
         "example": {
           "enrollmentPromptedAt": "2025-01-15T10:30:00Z",
           "totp": {
@@ -35506,8 +35506,7 @@
           "sms": {
             "enrolledAt": "2025-01-15T10:30:00Z"
           }
-        },
-        "x-audience": "public"
+        }
       },
       "EndUserEvmAccount": {
         "required": [
@@ -35698,10 +35697,10 @@
               "example": "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
             },
             "description": "**DEPRECATED**: Use \u0060evmAccountObjects\u0060 instead for richer account information. The list of EVM account addresses associated with the end user. End users can have up to 10 EVM accounts.",
+            "deprecated": true,
             "example": [
               "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
-            ],
-            "deprecated": true
+            ]
           },
           "evmAccountObjects": {
             "type": "array",
@@ -35729,10 +35728,10 @@
               "example": "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
             },
             "description": "**DEPRECATED**: Use \u0060evmSmartAccountObjects\u0060 instead for richer account information including owner relationships. The list of EVM smart account addresses associated with the end user. Each EVM EOA can own one smart account.",
+            "deprecated": true,
             "example": [
               "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
-            ],
-            "deprecated": true
+            ]
           },
           "evmSmartAccountObjects": {
             "type": "array",
@@ -35760,10 +35759,10 @@
               "example": "HpabPRRCFbBKSuJr5PdkVvQc85FyxyTWkFM2obBRSvHT"
             },
             "description": "**DEPRECATED**: Use \u0060solanaAccountObjects\u0060 instead for richer account information. The list of Solana account addresses associated with the end user. End users can have up to 10 Solana accounts.",
+            "deprecated": true,
             "example": [
               "HpabPRRCFbBKSuJr5PdkVvQc85FyxyTWkFM2obBRSvHT"
-            ],
-            "deprecated": true
+            ]
           },
           "solanaAccountObjects": {
             "type": "array",
@@ -37989,10 +37988,10 @@
               "type": "string"
             },
             "description": "The list of policy IDs that apply to the account. This will include both the project-level policy and the account-level policy, if one exists.",
+            "x-audience": "public",
             "example": [
               "123e4567-e89b-12d3-a456-426614174000"
-            ],
-            "x-audience": "public"
+            ]
           },
           "createdAt": {
             "type": "string",
@@ -38081,10 +38080,10 @@
               "type": "string"
             },
             "description": "The list of policy IDs that apply to the smart account. This will include both the project-level policy and the account-level policy, if one exists.",
+            "x-audience": "public",
             "example": [
               "123e4567-e89b-12d3-a456-426614174000"
-            ],
-            "x-audience": "public"
+            ]
           },
           "createdAt": {
             "type": "string",
@@ -38884,8 +38883,8 @@
               "string"
             ],
             "description": "The estimated gas limit that should be used to send the transaction to guarantee settlement.",
-            "example": "100000",
-            "x-go-type": "*string"
+            "x-go-type": "*string",
+            "example": "100000"
           },
           "gasPrice": {
             "pattern": "^\\d\u002B$",
@@ -39234,12 +39233,12 @@
           }
         },
         "description": "Parameter definition for ABI functions, errors, and constructors.",
+        "x-audience": "public",
         "example": {
           "name": "tokenId",
           "type": "uint256",
           "internalType": "uint256"
-        },
-        "x-audience": "public"
+        }
       },
       "AbiStateMutability": {
         "enum": [
@@ -39250,8 +39249,8 @@
         ],
         "type": "string",
         "description": "State mutability of a function in Solidity.",
-        "example": "view",
         "x-audience": "public",
+        "example": "view",
         "x-ms-enum": {
           "name": "AbiStateMutability",
           "modelAsString": false,
@@ -39309,6 +39308,7 @@
           }
         },
         "description": "A single condition to apply against the function and encoded arguments in the transaction\u0027s \u0060data\u0060 field. Each \u0060parameter\u0060 configuration must be successfully evaluated against the corresponding function argument in order for a policy to be accepted.",
+        "x-audience": "public",
         "example": {
           "function": "transfer",
           "params": [
@@ -39325,8 +39325,7 @@
               ]
             }
           ]
-        },
-        "x-audience": "public"
+        }
       },
       "EvmDataCriterion": {
         "title": "EvmDataCriterion",
@@ -39488,6 +39487,7 @@
               "$ref": "#/components/schemas/PrepareUserOperationCriteriaItem"
             },
             "description": "A schema for specifying criteria for the SignEvmTransaction operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "ethValue",
@@ -39501,8 +39501,7 @@
                 ],
                 "operator": "in"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -39548,13 +39547,13 @@
               "$ref": "#/components/schemas/SignEvmMessageCriteriaItem"
             },
             "description": "A schema for specifying the rejection criteria for the SignEvmMessage operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "evmMessage",
                 "match": "^hello ([a-z]\u002B)$"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -39738,6 +39737,7 @@
               "$ref": "#/components/schemas/SignEndUserEvmTypedDataCriteriaItem"
             },
             "description": "A schema for specifying criteria for the SignEvmTypedData operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "evmTypedDataField",
@@ -39800,8 +39800,7 @@
                 ],
                 "operator": "in"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40213,6 +40212,7 @@
               "$ref": "#/components/schemas/SignEndUserSolTransactionCriteriaItem"
             },
             "description": "A schema for specifying criteria for the SignSolTransaction operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "solAddress",
@@ -40221,8 +40221,7 @@
                 ],
                 "operator": "in"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         }
       },
@@ -40277,6 +40276,7 @@
               "$ref": "#/components/schemas/SendEndUserSolTransactionCriteriaItem"
             },
             "description": "A schema for specifying criteria for the SendSolTransaction operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "solAddress",
@@ -40290,8 +40290,7 @@
                 "solValue": "1000000000000000000",
                 "operator": "\u003C="
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40337,13 +40336,13 @@
               "$ref": "#/components/schemas/SignSolMessageCriteriaItem"
             },
             "description": "A schema for specifying criteria for the SignSolMessage operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "solMessage",
                 "match": "^hello ([a-z]\u002B)$"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40386,6 +40385,7 @@
               "$ref": "#/components/schemas/PrepareUserOperationCriteriaItem"
             },
             "description": "A schema for specifying criteria for the PrepareUserOperation operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "ethValue",
@@ -40399,8 +40399,7 @@
                 ],
                 "operator": "in"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40426,6 +40425,7 @@
               "$ref": "#/components/schemas/PrepareUserOperationCriteriaItem"
             },
             "description": "A schema for specifying criteria for the SendUserOperation operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "ethValue",
@@ -40439,8 +40439,7 @@
                 ],
                 "operator": "in"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40466,6 +40465,7 @@
               "$ref": "#/components/schemas/SignEndUserEvmTransactionCriteriaItem"
             },
             "description": "A schema for specifying criteria for the signEndUserEvmTransaction operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "ethValue",
@@ -40500,8 +40500,7 @@
                 "changeCents": 10000,
                 "operator": "\u003C="
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40527,6 +40526,7 @@
               "$ref": "#/components/schemas/PrepareUserOperationCriteriaItem"
             },
             "description": "A schema for specifying criteria for the sendEndUserEvmTransaction operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "ethValue",
@@ -40569,8 +40569,7 @@
                 "changeCents": 10000,
                 "operator": "\u003C="
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40596,13 +40595,13 @@
               "$ref": "#/components/schemas/SignEndUserEvmMessageCriteriaItem"
             },
             "description": "A schema for specifying criteria for the signEndUserEvmMessage operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "evmMessage",
                 "match": "^hello ([a-z]\u002B)$"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40628,6 +40627,7 @@
               "$ref": "#/components/schemas/SignEndUserEvmTypedDataCriteriaItem"
             },
             "description": "A schema for specifying criteria for the signEndUserEvmTypedData operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "evmTypedDataField",
@@ -40690,8 +40690,7 @@
                 ],
                 "operator": "in"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40734,6 +40733,7 @@
               "$ref": "#/components/schemas/SignEndUserSolTransactionCriteriaItem"
             },
             "description": "A schema for specifying criteria for the signEndUserSolTransaction operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "solAddress",
@@ -40791,8 +40791,7 @@
                 ],
                 "operator": "in"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40818,6 +40817,7 @@
               "$ref": "#/components/schemas/SendEndUserSolTransactionCriteriaItem"
             },
             "description": "A schema for specifying criteria for the sendEndUserSolTransaction operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "solAddress",
@@ -40883,8 +40883,7 @@
                 ],
                 "operator": "in"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40910,13 +40909,13 @@
               "$ref": "#/components/schemas/SignEndUserSolMessageCriteriaItem"
             },
             "description": "A schema for specifying criteria for the signEndUserSolMessage operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "solMessage",
                 "match": "^hello ([a-z]\u002B)$"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -40942,6 +40941,7 @@
               "$ref": "#/components/schemas/CreateEndUserEvmSwapCriteriaItem"
             },
             "description": "A schema for specifying criteria for the sendEndUserEvmAsset operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "ethValue",
@@ -40984,8 +40984,7 @@
                 "changeCents": 10000,
                 "operator": "\u003C="
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -41011,6 +41010,7 @@
               "$ref": "#/components/schemas/SendEndUserSolAssetCriteriaItem"
             },
             "description": "A schema for specifying criteria for the sendEndUserSolAsset operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "splAddress",
@@ -41050,8 +41050,7 @@
                 ],
                 "operator": "in"
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -41077,6 +41076,7 @@
               "$ref": "#/components/schemas/PrepareUserOperationCriteriaItem"
             },
             "description": "A schema for specifying criteria for the sendEndUserOperation operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "ethValue",
@@ -41119,8 +41119,7 @@
                 "changeCents": 10000,
                 "operator": "\u003C="
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -41146,6 +41145,7 @@
               "$ref": "#/components/schemas/CreateEndUserEvmSwapCriteriaItem"
             },
             "description": "A schema for specifying criteria for the createEndUserEvmSwap operation.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "evmNetwork",
@@ -41176,8 +41176,7 @@
                 "changeCents": 10000,
                 "operator": "\u003C="
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -41232,6 +41231,7 @@
               "$ref": "#/components/schemas/TransferCriteriaItem"
             },
             "description": "A set of criteria that must all match for the transfer rule to apply. The \u0060evmAddress\u0060, \u0060evmNetwork\u0060, \u0060solAddress\u0060, and \u0060solNetwork\u0060 criteria apply only to onchain transfer targets. The \u0060transferAmount\u0060 criterion applies to every transfer target.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "evmAddress",
@@ -41246,8 +41246,7 @@
                 "amount": "10000.00",
                 "operator": "\u003C="
               }
-            ],
-            "x-audience": "public"
+            ]
           }
         },
         "x-audience": "public"
@@ -41899,8 +41898,8 @@
         ],
         "type": "string",
         "description": "How \u0060message\u0060 represents the matched bytes: \u0060utf8\u0060 for the text itself, or \u0060hex\u0060 for a 0x-prefixed hex string when the bytes are not valid UTF-8.",
-        "example": "utf8",
         "x-go-type": "string",
+        "example": "utf8",
         "x-ms-enum": {
           "name": "ObservedMessageEncoding",
           "modelAsString": false,
@@ -43062,10 +43061,10 @@
               "type": "string"
             },
             "description": "The list of policy IDs that apply to the account. This will include both the project-level policy and the account-level policy, if one exists.",
+            "x-audience": "public",
             "example": [
               "123e4567-e89b-12d3-a456-426614174000"
-            ],
-            "x-audience": "public"
+            ]
           },
           "createdAt": {
             "type": "string",
@@ -48693,12 +48692,12 @@
           }
         },
         "description": "iOS App Attest payload for verification.",
+        "x-audience": "public",
         "example": {
           "keyId": "abc123def456",
           "attestation": "b2F1dGhEYXRhQUFDSmdhVWRpY0FBQ1VqZw==",
           "bundleId": "com.example.myapp"
-        },
-        "x-audience": "public"
+        }
       },
       "IosAttestationRegistrationRequest": {
         "required": [
@@ -49164,6 +49163,7 @@
           }
         },
         "description": "The payload delivered when onchain activity matching your subscription filters is detected. Each event corresponds to a single decoded contract log emitted onchain. The set of keys in \u0060parameters\u0060 varies by the contract event being decoded (e.g., \u0060Transfer(address,address,uint256)\u0060).",
+        "x-event-type": "onchain.activity.detected",
         "example": {
           "block_number": 46218191,
           "contract_address": "0x940181a94A35A4569E4529A3CDfB74e38FD98631",
@@ -49180,8 +49180,7 @@
           "transaction_from": "0x3E16D476D8Df15e3E776EAa5A46f37EC44C830cD",
           "transaction_hash": "0xa58e4471bcce875b1ea49cc0864a620d3a484b9b7c1b0b4fd18ce83f5b30e5e0",
           "transaction_to": "0x61040E143A77F165Ba44543AF4A079F2C809D14b"
-        },
-        "x-event-type": "onchain.activity.detected"
+        }
       },
       "OnchainActivityEventData": {
         "required": [
@@ -49557,13 +49556,13 @@
           }
         },
         "description": "Delivered when a delegation grant is created for a User Wallet.",
+        "x-event-type": "wallet.delegation.created",
         "example": {
           "delegation_id": "delegation_af2937b0-9846-4fe7-bfe9-ccc22d935114",
           "user_id": "user_12345",
           "expires_at": "2025-07-01T10:00:00Z",
           "created_at": "2025-06-01T10:00:00Z"
-        },
-        "x-event-type": "wallet.delegation.created"
+        }
       },
       "WalletDelegationRevokedEvent": {
         "required": [
@@ -49591,12 +49590,12 @@
           }
         },
         "description": "Delivered when a delegation grant is revoked.",
+        "x-event-type": "wallet.delegation.revoked",
         "example": {
           "delegation_id": "delegation_af2937b0-9846-4fe7-bfe9-ccc22d935114",
           "user_id": "user_12345",
           "revoked_at": "2025-06-01T11:00:00Z"
-        },
-        "x-event-type": "wallet.delegation.revoked"
+        }
       },
       "WalletTypedDataSignedEvent": {
         "oneOf": [
@@ -49783,6 +49782,7 @@
             "$ref": "#/components/schemas/Transfer"
           }
         },
+        "x-event-type": "payments.transfers.failed",
         "example": {
           "eventID": "123e4567-e89b-12d3-a456-426614174000",
           "eventType": "payments.transfers.failed",
@@ -49807,8 +49807,7 @@
             "createdAt": "2026-01-01T00:00:00Z",
             "updatedAt": "2026-01-01T00:05:00Z"
           }
-        },
-        "x-event-type": "payments.transfers.failed"
+        }
       },
       "PaymentsTransfersExpiredEvent": {
         "required": [
@@ -49918,10 +49917,10 @@
         },
         "additionalProperties": false,
         "description": "The ID of the deposit destination associated with this event. Use the ID to retrieve the full destination details.",
+        "x-audience": "public",
         "example": {
           "depositDestinationId": "depositDestination_af2937b0-9846-4fe7-bfe9-ccc22d935114"
-        },
-        "x-audience": "public"
+        }
       },
       "PaymentsDepositDestinationsInitiatedEvent": {
         "required": [
@@ -50929,6 +50928,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionCreatedEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.created",
         "example": {
           "eventType": "acceptance.payment_session.created",
           "eventId": "123e4567-e89b-12d3-a456-426614174000",
@@ -50965,8 +50965,7 @@
               "updatedAt": "2025-06-15T12:00:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.created"
+        }
       },
       "AcceptancePaymentSessionCanceledEvent": {
         "required": [
@@ -50997,6 +50996,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionCanceledEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.canceled",
         "example": {
           "eventType": "acceptance.payment_session.canceled",
           "eventId": "234f5678-f90c-23e4-b567-537725285111",
@@ -51033,8 +51033,7 @@
               "updatedAt": "2025-06-15T12:05:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.canceled"
+        }
       },
       "AcceptancePaymentSessionAuthorizationPendingEvent": {
         "required": [
@@ -51065,6 +51064,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionAuthorizationPendingEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.authorization_pending",
         "example": {
           "eventType": "acceptance.payment_session.authorization_pending",
           "eventId": "345g6789-g01d-34f5-c678-648836396222",
@@ -51118,8 +51118,7 @@
               "updatedAt": "2025-06-15T12:01:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.authorization_pending"
+        }
       },
       "AcceptancePaymentSessionAuthorizationSucceededEvent": {
         "required": [
@@ -51150,6 +51149,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionAuthorizationSucceededEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.authorization_succeeded",
         "example": {
           "eventType": "acceptance.payment_session.authorization_succeeded",
           "eventId": "456h7890-h12e-45g6-d789-759947407333",
@@ -51209,8 +51209,7 @@
               "updatedAt": "2025-06-15T12:02:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.authorization_succeeded"
+        }
       },
       "AcceptancePaymentSessionAuthorizationFailedEvent": {
         "required": [
@@ -51241,6 +51240,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionAuthorizationFailedEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.authorization_failed",
         "example": {
           "eventType": "acceptance.payment_session.authorization_failed",
           "eventId": "567i8901-i23f-56h7-e890-860058518444",
@@ -51299,8 +51299,7 @@
               "updatedAt": "2025-06-15T12:02:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.authorization_failed"
+        }
       },
       "AcceptancePaymentSessionCapturePendingEvent": {
         "required": [
@@ -51331,6 +51330,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionCapturePendingEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.capture_pending",
         "example": {
           "eventType": "acceptance.payment_session.capture_pending",
           "eventId": "678j9012-j34g-67i8-f901-971169629555",
@@ -51380,8 +51380,7 @@
               "updatedAt": "2025-06-15T12:20:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.capture_pending"
+        }
       },
       "AcceptancePaymentSessionCaptureSucceededEvent": {
         "required": [
@@ -51412,6 +51411,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionCaptureSucceededEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.capture_succeeded",
         "example": {
           "eventType": "acceptance.payment_session.capture_succeeded",
           "eventId": "789k0123-k45h-78j9-g012-082270730666",
@@ -51467,8 +51467,7 @@
               "updatedAt": "2025-06-15T12:21:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.capture_succeeded"
+        }
       },
       "AcceptancePaymentSessionCaptureFailedEvent": {
         "required": [
@@ -51499,6 +51498,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionCaptureFailedEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.capture_failed",
         "example": {
           "eventType": "acceptance.payment_session.capture_failed",
           "eventId": "890l1234-l56i-89k0-h123-193381841777",
@@ -51553,8 +51553,7 @@
               "updatedAt": "2025-06-15T12:21:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.capture_failed"
+        }
       },
       "AcceptancePaymentSessionRefundPendingEvent": {
         "required": [
@@ -51585,6 +51584,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionRefundPendingEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.refund_pending",
         "example": {
           "eventType": "acceptance.payment_session.refund_pending",
           "eventId": "901m2345-m67j-90l1-i234-204492952888",
@@ -51634,8 +51634,7 @@
               "updatedAt": "2025-06-15T12:40:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.refund_pending"
+        }
       },
       "AcceptancePaymentSessionRefundSucceededEvent": {
         "required": [
@@ -51666,6 +51665,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionRefundSucceededEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.refund_succeeded",
         "example": {
           "eventType": "acceptance.payment_session.refund_succeeded",
           "eventId": "012n3456-n78k-01m2-j345-315503063999",
@@ -51721,8 +51721,7 @@
               "updatedAt": "2025-06-15T12:41:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.refund_succeeded"
+        }
       },
       "AcceptancePaymentSessionRefundFailedEvent": {
         "required": [
@@ -51753,6 +51752,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionRefundFailedEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.refund_failed",
         "example": {
           "eventType": "acceptance.payment_session.refund_failed",
           "eventId": "123o4567-o89l-12n3-k456-426614174000",
@@ -51807,8 +51807,7 @@
               "updatedAt": "2025-06-15T12:41:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.refund_failed"
+        }
       },
       "AcceptancePaymentSessionVoidPendingEvent": {
         "required": [
@@ -51839,6 +51838,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionVoidPendingEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.void_pending",
         "example": {
           "eventType": "acceptance.payment_session.void_pending",
           "eventId": "234p5678-p90m-23o4-l567-537725285111",
@@ -51887,8 +51887,7 @@
               "updatedAt": "2025-06-15T12:30:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.void_pending"
+        }
       },
       "AcceptancePaymentSessionVoidSucceededEvent": {
         "required": [
@@ -51919,6 +51918,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionVoidSucceededEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.void_succeeded",
         "example": {
           "eventType": "acceptance.payment_session.void_succeeded",
           "eventId": "345q6789-q01n-34p5-m678-648836396222",
@@ -51973,8 +51973,7 @@
               "updatedAt": "2025-06-15T12:31:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.void_succeeded"
+        }
       },
       "AcceptancePaymentSessionVoidFailedEvent": {
         "required": [
@@ -52005,6 +52004,7 @@
             "$ref": "#/components/schemas/AcceptancePaymentSessionVoidFailedEventType"
           }
         },
+        "x-event-type": "acceptance.payment_session.void_failed",
         "example": {
           "eventType": "acceptance.payment_session.void_failed",
           "eventId": "456r7890-r12o-45q6-n789-759947407333",
@@ -52058,8 +52058,7 @@
               "updatedAt": "2025-06-15T12:31:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.payment_session.void_failed"
+        }
       },
       "MandateEventData": {
         "required": [
@@ -52133,6 +52132,7 @@
           }
         },
         "description": "The \u0060acceptance.mandate.created\u0060 event. \u0060data\u0060 carries the full \u0060mandate\u0060.",
+        "x-event-type": "acceptance.mandate.created",
         "example": {
           "eventId": "123e4567-e89b-12d3-a456-426614174000",
           "timestamp": "2025-06-15T12:00:00Z",
@@ -52155,8 +52155,7 @@
               "updatedAt": "2025-06-15T12:00:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.mandate.created"
+        }
       },
       "AcceptanceMandateCanceledEvent": {
         "required": [
@@ -52188,6 +52187,7 @@
           }
         },
         "description": "The \u0060acceptance.mandate.canceled\u0060 event. \u0060data\u0060 carries the full \u0060mandate\u0060, now in \u0060canceled\u0060 status with \u0060canceledAt\u0060 set. The on-chain spending allowance is unaffected; it is gone only if \u0060mandate.revokedAt\u0060 is set.",
+        "x-event-type": "acceptance.mandate.canceled",
         "example": {
           "eventId": "823e4567-e89b-12d3-a456-426614174007",
           "timestamp": "2026-08-21T14:02:00Z",
@@ -52217,8 +52217,7 @@
               "updatedAt": "2026-08-21T14:02:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.mandate.canceled"
+        }
       },
       "AcceptanceMandateApprovalInitiatedEvent": {
         "required": [
@@ -52250,6 +52249,7 @@
           }
         },
         "description": "The \u0060acceptance.mandate.approval_initiated\u0060 event. \u0060data\u0060 carries the full \u0060mandate\u0060 and the \u0060approval\u0060.",
+        "x-event-type": "acceptance.mandate.approval_initiated",
         "example": {
           "eventId": "323e4567-e89b-12d3-a456-426614174002",
           "timestamp": "2025-06-15T12:04:00Z",
@@ -52283,8 +52283,7 @@
               "updatedAt": "2025-06-15T12:04:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.mandate.approval_initiated"
+        }
       },
       "AcceptanceMandateApprovalSucceededEvent": {
         "required": [
@@ -52316,6 +52315,7 @@
           }
         },
         "description": "The \u0060acceptance.mandate.approval_succeeded\u0060 event. \u0060data\u0060 carries the full \u0060mandate\u0060 and the \u0060approval\u0060.",
+        "x-event-type": "acceptance.mandate.approval_succeeded",
         "example": {
           "eventId": "423e4567-e89b-12d3-a456-426614174003",
           "timestamp": "2025-06-15T12:05:00Z",
@@ -52361,8 +52361,7 @@
               "updatedAt": "2025-06-15T12:05:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.mandate.approval_succeeded"
+        }
       },
       "AcceptanceMandateApprovalFailedEvent": {
         "required": [
@@ -52394,6 +52393,7 @@
           }
         },
         "description": "The \u0060acceptance.mandate.approval_failed\u0060 event. \u0060data\u0060 carries the full \u0060mandate\u0060 and the failed \u0060approval\u0060.",
+        "x-event-type": "acceptance.mandate.approval_failed",
         "example": {
           "eventId": "223e4567-e89b-12d3-a456-426614174001",
           "timestamp": "2025-06-15T12:04:00Z",
@@ -52432,8 +52432,7 @@
               "updatedAt": "2025-06-15T12:04:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.mandate.approval_failed"
+        }
       },
       "AcceptanceMandateRevocationInitiatedEvent": {
         "required": [
@@ -52465,6 +52464,7 @@
           }
         },
         "description": "The \u0060acceptance.mandate.revocation_initiated\u0060 event. \u0060data\u0060 carries the full \u0060mandate\u0060 and the \u0060revocation\u0060. Emitted when a wallet revocation is submitted to the network.",
+        "x-event-type": "acceptance.mandate.revocation_initiated",
         "example": {
           "eventId": "523e4567-e89b-12d3-a456-426614174004",
           "timestamp": "2026-08-21T14:10:00Z",
@@ -52500,8 +52500,7 @@
               "updatedAt": "2026-08-21T14:10:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.mandate.revocation_initiated"
+        }
       },
       "AcceptanceMandateRevocationSucceededEvent": {
         "required": [
@@ -52533,6 +52532,7 @@
           }
         },
         "description": "The \u0060acceptance.mandate.revocation_succeeded\u0060 event. \u0060data\u0060 carries the full \u0060mandate\u0060 and the \u0060revocation\u0060. The spending allowance has been removed on-chain, \u0060mandate.revokedAt\u0060 is set, and \u0060mandate.status\u0060 becomes \u0060revocation_succeeded\u0060. This is terminal. It applies regardless of whether the mandate was previously canceled (\u0060canceledAt\u0060 remains set).",
+        "x-event-type": "acceptance.mandate.revocation_succeeded",
         "example": {
           "eventId": "623e4567-e89b-12d3-a456-426614174005",
           "timestamp": "2026-08-21T14:12:00Z",
@@ -52575,8 +52575,7 @@
               "updatedAt": "2026-08-21T14:12:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.mandate.revocation_succeeded"
+        }
       },
       "AcceptanceMandateRevocationFailedEvent": {
         "required": [
@@ -52608,6 +52607,7 @@
           }
         },
         "description": "The \u0060acceptance.mandate.revocation_failed\u0060 event. \u0060data\u0060 carries the full \u0060mandate\u0060 and the failed \u0060revocation\u0060, including its \u0060error\u0060. \u0060mandate.status\u0060 becomes \u0060revocation_failed\u0060; the allowance was not removed (\u0060revokedAt\u0060 stays unset), so the mandate stays usable if it was usable before. Retry with a new wallet revocation.",
+        "x-event-type": "acceptance.mandate.revocation_failed",
         "example": {
           "eventId": "723e4567-e89b-12d3-a456-426614174006",
           "timestamp": "2026-08-21T14:15:00Z",
@@ -52648,8 +52648,7 @@
               "updatedAt": "2026-08-21T14:15:00.000Z"
             }
           }
-        },
-        "x-event-type": "acceptance.mandate.revocation_failed"
+        }
       },
       "AcceptanceDisbursementPendingEvent": {
         "required": [
@@ -52680,6 +52679,7 @@
             "$ref": "#/components/schemas/AcceptanceDisbursementPendingEventType"
           }
         },
+        "x-event-type": "acceptance.disbursement.pending",
         "example": {
           "eventType": "acceptance.disbursement.pending",
           "eventId": "123e4567-e89b-12d3-a456-426614174000",
@@ -52705,8 +52705,7 @@
             "createdAt": "2026-04-17T17:00:00.000Z",
             "updatedAt": "2026-04-17T17:00:00.000Z"
           }
-        },
-        "x-event-type": "acceptance.disbursement.pending"
+        }
       },
       "AcceptanceDisbursementSucceededEvent": {
         "required": [
@@ -52737,6 +52736,7 @@
             "$ref": "#/components/schemas/AcceptanceDisbursementSucceededEventType"
           }
         },
+        "x-event-type": "acceptance.disbursement.succeeded",
         "example": {
           "eventType": "acceptance.disbursement.succeeded",
           "eventId": "234f5678-f90c-23e4-b567-537725285111",
@@ -52768,8 +52768,7 @@
             "createdAt": "2026-04-17T17:00:00.000Z",
             "updatedAt": "2026-04-17T17:05:00.000Z"
           }
-        },
-        "x-event-type": "acceptance.disbursement.succeeded"
+        }
       },
       "AcceptanceDisbursementFailedEvent": {
         "required": [
@@ -52800,6 +52799,7 @@
             "$ref": "#/components/schemas/AcceptanceDisbursementFailedEventType"
           }
         },
+        "x-event-type": "acceptance.disbursement.failed",
         "example": {
           "eventType": "acceptance.disbursement.failed",
           "eventId": "345e6789-a01d-44f5-8678-648836396222",
@@ -52830,8 +52830,7 @@
             "createdAt": "2026-04-17T17:00:00.000Z",
             "updatedAt": "2026-04-17T17:01:00.000Z"
           }
-        },
-        "x-event-type": "acceptance.disbursement.failed"
+        }
       },
       "TopUpLinkCreatedEventData": {
         "required": [
@@ -52891,6 +52890,7 @@
           }
         },
         "description": "The \u0060acceptance.top_up_link.created\u0060 event. Emitted when a Top-Up Link is created. \u0060data.topUpLink\u0060 carries the complete immutable resource. The link expires 24 hours after creation, funds a single purchase, and is not bound to a specific payer. \u0060data.topUpLink.customerDisplay.merchantName\u0060 contains the resolved name stored at creation, including the entity\u0027s profile-name fallback.",
+        "x-event-type": "acceptance.top_up_link.created",
         "example": {
           "eventType": "acceptance.top_up_link.created",
           "eventId": "123e4567-e89b-12d3-a456-426614174000",
@@ -52910,8 +52910,7 @@
               "createdAt": "2026-09-11T20:00:00Z"
             }
           }
-        },
-        "x-event-type": "acceptance.top_up_link.created"
+        }
       },
       "TopUpLinkFundsAddedEventData": {
         "required": [
@@ -52971,6 +52970,7 @@
           }
         },
         "description": "The \u0060acceptance.top_up_link.funds_added\u0060 event. Emitted when a purchase credits funds through a link, which spends it. A link funds a single purchase, so it produces at most one funds-added event; deliveries can repeat, so deduplicate on \u0060eventId\u0060. \u0060toppedUpAmount\u0060 is the actual net amount credited by that purchase, denominated in \u0060asset\u0060; it is never cumulative and independent of the link\u0027s suggested amounts. \u0060topUpLinkId\u0060 associates the event with the link the purchase spent.",
+        "x-event-type": "acceptance.top_up_link.funds_added",
         "example": {
           "eventType": "acceptance.top_up_link.funds_added",
           "eventId": "223e4567-e89b-12d3-a456-426614174001",
@@ -52980,8 +52980,7 @@
             "toppedUpAmount": "100.00",
             "asset": "usdc"
           }
-        },
-        "x-event-type": "acceptance.top_up_link.funds_added"
+        }
       },
       "HealthStatus": {
         "required": [
@@ -53050,6 +53049,7 @@
             "$ref": "#/components/schemas/HealthStatus"
           }
         },
+        "x-event-type": "health.status.updated",
         "example": {
           "eventType": "health.status.updated",
           "eventId": "9d3f2b1a-6e4c-4a8b-9f1d-2c7a5e8b4f60",
@@ -53061,8 +53061,7 @@
             "startedAt": "2026-04-21T14:30:00.000Z",
             "message": "Elevated error rates observed."
           }
-        },
-        "x-event-type": "health.status.updated"
+        }
       },
       "HealthMaintenanceScheduledEvent": {
         "required": [
@@ -53092,6 +53091,7 @@
             "$ref": "#/components/schemas/HealthMaintenanceScheduledEventAllOf2Data"
           }
         },
+        "x-event-type": "health.maintenance.scheduled",
         "example": {
           "eventType": "health.maintenance.scheduled",
           "eventId": "9d3f2b1a-6e4c-4a8b-9f1d-2c7a5e8b4f60",
@@ -53104,8 +53104,7 @@
             "status": "scheduled",
             "message": "Scheduled maintenance window."
           }
-        },
-        "x-event-type": "health.maintenance.scheduled"
+        }
       },
       "HealthMaintenanceStartedEvent": {
         "required": [
@@ -53135,6 +53134,7 @@
             "$ref": "#/components/schemas/HealthMaintenanceStartedEventAllOf2Data"
           }
         },
+        "x-event-type": "health.maintenance.started",
         "example": {
           "eventType": "health.maintenance.started",
           "eventId": "9d3f2b1a-6e4c-4a8b-9f1d-2c7a5e8b4f60",
@@ -53147,8 +53147,7 @@
             "status": "started",
             "message": "Maintenance window has begun."
           }
-        },
-        "x-event-type": "health.maintenance.started"
+        }
       },
       "HealthMaintenanceCompletedEvent": {
         "required": [
@@ -53178,6 +53177,7 @@
             "$ref": "#/components/schemas/HealthMaintenanceCompletedEventAllOf2Data"
           }
         },
+        "x-event-type": "health.maintenance.completed",
         "example": {
           "eventType": "health.maintenance.completed",
           "eventId": "9d3f2b1a-6e4c-4a8b-9f1d-2c7a5e8b4f60",
@@ -53189,8 +53189,7 @@
             "status": "completed",
             "message": "Maintenance window has completed."
           }
-        },
-        "x-event-type": "health.maintenance.completed"
+        }
       },
       "HealthMaintenanceCanceledEvent": {
         "required": [
@@ -53220,6 +53219,7 @@
             "$ref": "#/components/schemas/HealthMaintenanceCanceledEventAllOf2Data"
           }
         },
+        "x-event-type": "health.maintenance.canceled",
         "example": {
           "eventType": "health.maintenance.canceled",
           "eventId": "9d3f2b1a-6e4c-4a8b-9f1d-2c7a5e8b4f60",
@@ -53231,8 +53231,7 @@
             "status": "canceled",
             "message": "Maintenance window canceled ahead of schedule."
           }
-        },
-        "x-event-type": "health.maintenance.canceled"
+        }
       },
       "CustomersCapabilityChangedEvent": {
         "required": [
@@ -53832,7 +53831,8 @@
           }
         },
         "description": "Current state of each capability for this customer. Each capability\nshows whether it has been requested and its current status.\n",
-        "readOnly": true
+        "readOnly": true,
+        "example": {}
       },
       "CustomerRequirements": {
         "type": "object",
@@ -53840,57 +53840,7 @@
           "$ref": "#/components/schemas/Requirement"
         },
         "description": "Map of requirements to be submitted. Each key is the field name, with\nvalues to describe its state. Requirements are only shown for requested\ncapabilities. When a requirement is fulfilled, it disappears from this map.\n",
-        "example": {
-          "firstName": {
-            "status": "due",
-            "impact": [
-              "custodyCrypto",
-              "transferCrypto"
-            ]
-          },
-          "fullSsn": {
-            "status": "rejected",
-            "impact": [
-              "custodyCrypto"
-            ]
-          },
-          "ssnLast4": {
-            "status": "pending",
-            "impact": [
-              "custodyCrypto"
-            ]
-          },
-          "sourceOfFunds": {
-            "status": "due"
-          },
-          "citizenship": {
-            "status": "due"
-          },
-          "tos": {
-            "status": "due",
-            "impact": [
-              "transferFiat"
-            ],
-            "tosVersions": [
-              {
-                "versionId": "us_individual_2026-05-29",
-                "languages": [
-                  "en"
-                ],
-                "url": "https://www.coinbase.com/legal/user-agreements-third-party-provider"
-              }
-            ]
-          },
-          "taxAttestation": {
-            "status": "due",
-            "impact": [
-              "transferFiat"
-            ],
-            "taxForms": [
-              "us_w9"
-            ]
-          }
-        },
+        "example": {},
         "readOnly": true
       },
       "CapabilitiesMapInputCustodyCrypto": {
@@ -54079,10 +54029,10 @@
         ],
         "type": "string",
         "description": "The type of the customer. Required on create; accepted but ignored on update.\n",
-        "example": "individual",
         "x-enum-varnames": [
           "CustomerTypeIndividual"
         ],
+        "example": "individual",
         "x-ms-enum": {
           "name": "CustomerWriteBaseType",
           "modelAsString": false,
@@ -54124,14 +54074,7 @@
         },
         "additionalProperties": false,
         "description": "Capabilities to request for the customer.",
-        "example": {
-          "custodyCrypto": {
-            "requested": true
-          },
-          "transferCrypto": {
-            "requested": true
-          }
-        }
+        "example": {}
       },
       "CustomerWriteBaseIndividual": {
         "type": "object",
@@ -54304,14 +54247,14 @@
           }
         },
         "description": "Structured financial service provider for this party. On the beneficiary, \u0060identifier.type\u0060 must be \u0060registry_id\u0060. On the originator, either \u0060registry_id\u0060 or \u0060lei\u0060 is accepted, and only when \u0060isIntermediary\u0060 is true.",
+        "x-audience": "public",
         "example": {
           "name": "Fidelity Digital Asset Services, LLC",
           "identifier": {
             "type": "registry_id",
             "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
           }
-        },
-        "x-audience": "public"
+        }
       },
       "TransferRequestTravelRule": {
         "type": "object",
@@ -54378,14 +54321,14 @@
           }
         },
         "description": "Structured financial service provider for the originator. \u0060identifier.type\u0060 must be \u0060registry_id\u0060; \u0060lei\u0060 is not accepted on deposit submissions.",
+        "x-audience": "public",
         "example": {
           "name": "Fidelity Digital Asset Services, LLC",
           "identifier": {
             "type": "registry_id",
             "value": "3f2504e0-4f89-41d3-9a0c-0305e82c3301"
           }
-        },
-        "x-audience": "public"
+        }
       },
       "DepositTravelRuleOriginatorDateOfBirth": {
         "type": "object",
@@ -54423,8 +54366,8 @@
           "accountNumber": {
             "type": "string",
             "description": "The originator\u0027s account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise.",
-            "example": "123456789",
-            "x-audience": "public"
+            "x-audience": "public",
+            "example": "123456789"
           },
           "name": {
             "type": "string",
@@ -54438,8 +54381,8 @@
           "financialInstitution": {
             "type": "string",
             "description": "Name of the financial institution.\n\n\u003E **Deprecation Notice:** Superseded by \u0060financialServiceProvider\u0060. Accepted\n\u003E for backward compatibility; no removal date has been announced. Replacement:\n\u003E \u0060financialServiceProvider.name\u0060 with \u0060identifier.type: registry_id\u0060. Do not\n\u003E send both fields for the same party.",
-            "example": "PayPal, Inc.",
-            "deprecated": true
+            "deprecated": true,
+            "example": "PayPal, Inc."
           },
           "virtualAssetServiceProvider": {
             "description": "Information about the Virtual Asset Service Provider (VASP) for a deposit\ntravel rule submission.\n\n\u003E **Deprecation Notice:** Superseded by\n\u003E \u0060DepositTravelRuleOriginator.financialServiceProvider\u0060. Accepted for backward\n\u003E compatibility; no removal date has been announced. The deposit originator\n\u003E accepts \u0060identifier.type: registry_id\u0060 only, as a UUID; \u0060lei\u0060 is rejected. The\n\u003E legacy \u0060identifier\u0060 string is passed through unchanged and is not a substitute\n\u003E for a registry ID. Do not send this field and \u0060financialServiceProvider\u0060 for the\n\u003E same party.",
@@ -54896,7 +54839,6 @@
         ],
         "type": "string",
         "description": "The most recent meaningful event on the payment session.\nFor session-level milestones the value is one of \u0060created\u0060 or \u0060canceled\u0060. For action outcomes the value follows the pattern \u0060{action}_{result}\u0060 \u2014 e.g. \u0060authorization_succeeded\u0060, \u0060capture_pending\u0060, \u0060refund_failed\u0060.",
-        "example": "created",
         "x-enum-varnames": [
           "PaymentSessionStatusCreated",
           "PaymentSessionStatusCanceled",
@@ -54913,6 +54855,7 @@
           "PaymentSessionStatusRefundSucceeded",
           "PaymentSessionStatusRefundFailed"
         ],
+        "example": "created",
         "x-ms-enum": {
           "name": "PaymentSessionStatusComposed",
           "modelAsString": false,
@@ -56615,8 +56558,8 @@
             "maxLength": 128,
             "type": "string",
             "description": "The merchant name displayed to the recipient. Reflects the supplied \u0060merchantName\u0060 or the default merchant name configured for your entity.",
-            "example": "Acme Store",
-            "x-audience": "public"
+            "x-audience": "public",
+            "example": "Acme Store"
           }
         },
         "description": "Display information shown to the recipient for this disbursement. If \u0060referenceCode\u0060 was omitted when creating the disbursement, a generated code is returned."
@@ -56702,8 +56645,8 @@
             "maxLength": 128,
             "type": "string",
             "description": "The merchant name to display to the recipient. When provided, this overrides the default merchant name configured for your entity. If omitted or empty, the default name is used. Useful when a merchant operates multiple storefronts or brands under a single entity.",
-            "example": "Acme Store",
-            "x-audience": "public"
+            "x-audience": "public",
+            "example": "Acme Store"
           }
         },
         "description": "Display information shown to the recipient for this disbursement. If \u0060referenceCode\u0060 is omitted, one is generated."
@@ -56919,6 +56862,7 @@
           }
         ],
         "description": "The payload of the payment depending on the x402Version, scheme, and network. Discriminated by scheme-specific fields: exact-EVM/upto-EVM payloads carry a \u0060signature\u0060; exact-Solana carries a \u0060transaction\u0060; batch-settlement carries a \u0060type\u0060 discriminator. See \u0060x402BatchSettlementEvmPayload\u0060 for the documented batch-settlement variants.",
+        "x-oneof-no-discriminator": "Branches are third-party x402 protocol payload shapes (per scheme/network), not a Coinbase-controlled tag; clients select a branch by field presence as described above, matching the upstream x402 wire format.",
         "example": {
           "signature": "0xf3746613c2d920b5fdabc0856f2aeb2d4f88ee6037b8cc5d04a71a4462f134801234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1b",
           "authorization": {
@@ -56929,8 +56873,7 @@
             "validBefore": "1716150000",
             "nonce": "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
           }
-        },
-        "x-oneof-no-discriminator": "Branches are third-party x402 protocol payload shapes (per scheme/network), not a Coinbase-controlled tag; clients select a branch by field presence as described above, matching the upstream x402 wire format."
+        }
       },
       "X402V1PaymentPayloadX402Version": {
         "enum": [
@@ -57302,6 +57245,7 @@
               "$ref": "#/components/schemas/AbiItem"
             },
             "description": "Contract ABI Specification following Solidity\u0027s external JSON interface format.",
+            "x-audience": "public",
             "example": [
               {
                 "type": "function",
@@ -57352,7 +57296,6 @@
                 ]
               }
             ],
-            "x-audience": "public",
             "properties": {
               "type": {
                 "type": "string"
@@ -58021,11 +57964,11 @@
         ],
         "type": "string",
         "description": "A CDP service whose health and maintenance status are tracked here.",
-        "example": "payments_acceptance",
         "x-enum-descriptions": [
           "Payment Acceptance \u2014 accepting and processing payments on behalf of merchants.",
           "CDP\u0027s webhook delivery infrastructure."
         ],
+        "example": "payments_acceptance",
         "x-ms-enum": {
           "name": "HealthWebhookResponseLabelsService",
           "modelAsString": false,
@@ -58064,8 +58007,8 @@
             "type": "string",
             "description": "Use the root-level \u0060secret\u0060 field instead. Maintained for backward compatibility only.",
             "format": "uuid",
-            "example": "123e4567-e89b-12d3-a456-426614174000",
-            "deprecated": true
+            "deprecated": true,
+            "example": "123e4567-e89b-12d3-a456-426614174000"
           }
         },
         "description": "Additional metadata for the subscription.",
@@ -58080,11 +58023,11 @@
         ],
         "type": "string",
         "description": "A CDP service whose health and maintenance status are tracked here.",
-        "example": "payments_acceptance",
         "x-enum-descriptions": [
           "Payment Acceptance \u2014 accepting and processing payments on behalf of merchants.",
           "CDP\u0027s webhook delivery infrastructure."
         ],
+        "example": "payments_acceptance",
         "x-ms-enum": {
           "name": "HealthWebhookLabelsService",
           "modelAsString": false,
@@ -58287,11 +58230,11 @@
         ],
         "type": "string",
         "description": "The interaction mode for the limit upgrade request:\n- \u0060api\u0060: Submit identity fields directly in the API request.\n- \u0060embedded\u0060: Return a Coinbase-hosted URL where the user enters identity fields.\n",
-        "example": "api",
         "x-enum-varnames": [
           "OnrampLimitUpgradeInteractionModeAPI",
           "OnrampLimitUpgradeInteractionModeEmbedded"
         ],
+        "example": "api",
         "x-ms-enum": {
           "name": "OnrampLimitUpgradeRequestInteractionMode",
           "modelAsString": false,
@@ -59128,7 +59071,6 @@
         ],
         "type": "string",
         "description": "The most recent meaningful event on the payment session.\nFor session-level milestones the value is one of \u0060created\u0060 or \u0060canceled\u0060. For action outcomes the value follows the pattern \u0060{action}_{result}\u0060 \u2014 e.g. \u0060authorization_succeeded\u0060, \u0060capture_pending\u0060, \u0060refund_failed\u0060.",
-        "example": "created",
         "x-enum-varnames": [
           "PaymentSessionStatusCreated",
           "PaymentSessionStatusCanceled",
@@ -59145,6 +59087,7 @@
           "PaymentSessionStatusRefundSucceeded",
           "PaymentSessionStatusRefundFailed"
         ],
+        "example": "created",
         "x-ms-enum": {
           "name": "PaymentSessionSummaryStatus",
           "modelAsString": false,
@@ -59707,11 +59650,11 @@
         ],
         "type": "string",
         "description": "A CDP service whose health and maintenance status are tracked here.",
-        "example": "payments_acceptance",
         "x-enum-descriptions": [
           "Payment Acceptance \u2014 accepting and processing payments on behalf of merchants.",
           "CDP\u0027s webhook delivery infrastructure."
         ],
+        "example": "payments_acceptance",
         "x-ms-enum": {
           "name": "HealthStatusService",
           "modelAsString": false,
@@ -59740,7 +59683,6 @@
         ],
         "type": "string",
         "description": "A finer-grained operation within a service. Optional \u2014 omitted when a health status or maintenance window applies to the service as a whole.",
-        "example": "payment_session_capture",
         "x-enum-descriptions": [
           "Authorizing a payment session funded by the customer\u0027s onchain wallet.",
           "Authorizing a payment session funded by the customer\u0027s Coinbase account.",
@@ -59751,6 +59693,7 @@
           "Disbursing funds to a payee.",
           "Linking a customer\u0027s external account to Payment Acceptance."
         ],
+        "example": "payment_session_capture",
         "x-ms-enum": {
           "name": "HealthStatusOperation",
           "modelAsString": false,
@@ -59800,7 +59743,6 @@
         ],
         "type": "string",
         "description": "The operational status of a service or operation. \u0060operational\u0060, \u0060degraded_performance\u0060, \u0060partial_outage\u0060, and \u0060major_outage\u0060 form a severity ladder that can move up or down between adjacent levels as an organic issue develops or recovers.",
-        "example": "major_outage",
         "x-enum-descriptions": [
           "Working normally.",
           "Elevated latency or reduced capacity, with no significant failure rate.",
@@ -59808,6 +59750,7 @@
           "A significant portion of requests are failing; most users are impacted.",
           "A planned maintenance window is active \u2014 not a failure. Computed, not caller-settable: returned when there is an active maintenance window and no organic outage is currently declared."
         ],
+        "example": "major_outage",
         "x-ms-enum": {
           "name": "HealthStatusStatus",
           "modelAsString": false,
@@ -59842,11 +59785,11 @@
         ],
         "type": "string",
         "description": "A CDP service whose health and maintenance status are tracked here.",
-        "example": "payments_acceptance",
         "x-enum-descriptions": [
           "Payment Acceptance \u2014 accepting and processing payments on behalf of merchants.",
           "CDP\u0027s webhook delivery infrastructure."
         ],
+        "example": "payments_acceptance",
         "x-ms-enum": {
           "name": "MaintenanceWindowService",
           "modelAsString": false,
@@ -59875,7 +59818,6 @@
         ],
         "type": "string",
         "description": "A finer-grained operation within a service. Optional \u2014 omitted when a health status or maintenance window applies to the service as a whole.",
-        "example": "payment_session_capture",
         "x-enum-descriptions": [
           "Authorizing a payment session funded by the customer\u0027s onchain wallet.",
           "Authorizing a payment session funded by the customer\u0027s Coinbase account.",
@@ -59886,6 +59828,7 @@
           "Disbursing funds to a payee.",
           "Linking a customer\u0027s external account to Payment Acceptance."
         ],
+        "example": "payment_session_capture",
         "x-ms-enum": {
           "name": "MaintenanceWindowOperation",
           "modelAsString": false,
@@ -60116,8 +60059,8 @@
             "pattern": "^[A-Z0-9]{4}$",
             "type": "string",
             "description": "Deprecated: use \u0060accountLast4\u0060 instead. The last 4 characters of the account identifier.",
-            "example": "5678",
-            "deprecated": true
+            "deprecated": true,
+            "example": "5678"
           },
           "bic": {
             "pattern": "^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$",
@@ -60323,7 +60266,6 @@
         ],
         "type": "string",
         "description": "The name of a capability. Capabilities represent granular functional permissions\nthat determine what actions a customer can perform. Each capability must be\nexplicitly requested before use.\n",
-        "example": "custodyCrypto",
         "x-enum-varnames": [
           "CustodyCrypto",
           "CustodyFiat",
@@ -60334,6 +60276,7 @@
           "TransferFiat",
           "TransferStablecoin"
         ],
+        "example": "custodyCrypto",
         "x-ms-enum": {
           "name": "CustomersCapabilityChangedEventAllOf2DataCapabilitiesItemCode",
           "modelAsString": false,
@@ -63503,8 +63446,8 @@
             "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
             "type": "string",
             "description": "The ID of the account-level policy to apply to the account.",
-            "example": "123e4567-e89b-12d3-a456-426614174000",
-            "x-audience": "public"
+            "x-audience": "public",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
           }
         }
       },
@@ -63521,8 +63464,8 @@
             "pattern": "(^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)|(^$)",
             "type": "string",
             "description": "The ID of the account-level policy to apply to the account, or an empty string to unset attached policy.",
-            "example": "123e4567-e89b-12d3-a456-426614174000",
-            "x-audience": "public"
+            "x-audience": "public",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
           }
         }
       },
@@ -63744,8 +63687,8 @@
             "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
             "type": "string",
             "description": "The ID of the account-level policy to apply to the account.",
-            "example": "123e4567-e89b-12d3-a456-426614174000",
-            "x-audience": "public"
+            "x-audience": "public",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
           }
         }
       },
@@ -64263,8 +64206,8 @@
             "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
             "type": "string",
             "description": "The ID of the account-level policy to apply to the account.",
-            "example": "123e4567-e89b-12d3-a456-426614174000",
-            "x-audience": "public"
+            "x-audience": "public",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
           }
         }
       },
@@ -64281,8 +64224,8 @@
             "pattern": "(^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$)|(^$)",
             "type": "string",
             "description": "The ID of the account-level policy to apply to the account, or an empty string to unset attached policy.",
-            "example": "123e4567-e89b-12d3-a456-426614174000",
-            "x-audience": "public"
+            "x-audience": "public",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
           }
         }
       },
@@ -66920,13 +66863,13 @@
         ],
         "type": "string",
         "description": "The lifecycle status of a maintenance window: \u0060scheduled\u0060 \u2192 \u0060started\u0060 \u2192 \u0060completed\u0060, or \u0060scheduled\u0060 \u2192 \u0060canceled\u0060. \u0060completed\u0060 and \u0060canceled\u0060 are terminal.",
-        "example": "scheduled",
         "x-enum-descriptions": [
           "The maintenance window has been scheduled but has not started yet.",
           "The maintenance window is currently in progress.",
           "The maintenance window has finished.",
           "The maintenance window was canceled before starting."
         ],
+        "example": "scheduled",
         "x-ms-enum": {
           "name": "HealthMaintenanceScheduledEventAllOf2DataStatus",
           "modelAsString": false,
@@ -66944,13 +66887,13 @@
         ],
         "type": "string",
         "description": "The lifecycle status of a maintenance window: \u0060scheduled\u0060 \u2192 \u0060started\u0060 \u2192 \u0060completed\u0060, or \u0060scheduled\u0060 \u2192 \u0060canceled\u0060. \u0060completed\u0060 and \u0060canceled\u0060 are terminal.",
-        "example": "scheduled",
         "x-enum-descriptions": [
           "The maintenance window has been scheduled but has not started yet.",
           "The maintenance window is currently in progress.",
           "The maintenance window has finished.",
           "The maintenance window was canceled before starting."
         ],
+        "example": "scheduled",
         "x-ms-enum": {
           "name": "HealthMaintenanceStartedEventAllOf2DataStatus",
           "modelAsString": false,
@@ -66968,13 +66911,13 @@
         ],
         "type": "string",
         "description": "The lifecycle status of a maintenance window: \u0060scheduled\u0060 \u2192 \u0060started\u0060 \u2192 \u0060completed\u0060, or \u0060scheduled\u0060 \u2192 \u0060canceled\u0060. \u0060completed\u0060 and \u0060canceled\u0060 are terminal.",
-        "example": "scheduled",
         "x-enum-descriptions": [
           "The maintenance window has been scheduled but has not started yet.",
           "The maintenance window is currently in progress.",
           "The maintenance window has finished.",
           "The maintenance window was canceled before starting."
         ],
+        "example": "scheduled",
         "x-ms-enum": {
           "name": "HealthMaintenanceCompletedEventAllOf2DataStatus",
           "modelAsString": false,
@@ -66992,13 +66935,13 @@
         ],
         "type": "string",
         "description": "The lifecycle status of a maintenance window: \u0060scheduled\u0060 \u2192 \u0060started\u0060 \u2192 \u0060completed\u0060, or \u0060scheduled\u0060 \u2192 \u0060canceled\u0060. \u0060completed\u0060 and \u0060canceled\u0060 are terminal.",
-        "example": "scheduled",
         "x-enum-descriptions": [
           "The maintenance window has been scheduled but has not started yet.",
           "The maintenance window is currently in progress.",
           "The maintenance window has finished.",
           "The maintenance window was canceled before starting."
         ],
+        "example": "scheduled",
         "x-ms-enum": {
           "name": "HealthMaintenanceCanceledEventAllOf2DataStatus",
           "modelAsString": false,
@@ -67806,11 +67749,13 @@
       },
       "X402McpRequestParamsProperty": {
         "type": "object",
-        "description": "Optional parameters for the method."
+        "description": "Optional parameters for the method.",
+        "example": {}
       },
       "X402McpErrorDataProperty": {
         "type": "object",
-        "description": "Additional error data."
+        "description": "Additional error data.",
+        "example": {}
       },
       "X402McpResponseResultProperty": {
         "type": "object",
@@ -67863,7 +67808,8 @@
       },
       "X402VerifyResponseResponseExtraProperty": {
         "type": "object",
-        "description": "Optional scheme-specific verify metadata returned by the facilitator."
+        "description": "Optional scheme-specific verify metadata returned by the facilitator.",
+        "example": {}
       },
       "X402SettleResponseResponseExtraProperty": {
         "type": "object",
@@ -68429,7 +68375,8 @@
       },
       "SignSolanaX402PaymentWithEndUserAccountRequestPaymentRequiredExtensions": {
         "type": "object",
-        "description": "Optional protocol extensions. Unknown keys are forwarded as-is into the signed payment payload."
+        "description": "Optional protocol extensions. Unknown keys are forwarded as-is into the signed payment payload.",
+        "example": {}
       },
       "IndividualInputPurposeOfAccount": {
         "enum": [
@@ -69080,13 +69027,13 @@
         ],
         "type": "string",
         "description": "The type of the fee, indicating its purpose.",
-        "example": "network",
         "x-enum-varnames": [
           "BankFee",
           "ConversionFee",
           "NetworkFee",
           "OtherFee"
         ],
+        "example": "network",
         "x-ms-enum": {
           "name": "TransferFeeType",
           "modelAsString": false,
@@ -69189,11 +69136,11 @@
         ],
         "type": "string",
         "description": "The type of the originator\u0027s wallet.",
-        "example": "custodial",
         "x-enum-descriptions": [
           "The originator\u0027s wallet is held by a custodial service.",
           "The originator\u0027s wallet is self-custodied."
         ],
+        "example": "custodial",
         "x-ms-enum": {
           "name": "DepositTravelRuleOriginatorWalletType",
           "modelAsString": false,
@@ -69289,12 +69236,12 @@
         ],
         "type": "string",
         "description": "A machine-readable code indicating why this address has no eligible authorization option. The enum is closed \u2014 any value the server returns must be listed below. Adding a new code is a deliberate, coordinated API change; clients receiving an undocumented value should treat it as a server violating the spec.",
-        "example": "insufficient_funds",
         "x-enum-descriptions": [
           "The address does not hold enough of the session asset on a supported source network to cover the session amount.",
           "The address was superseded because a preferred funding option was selected instead.",
           "The address holds enough funds on a supported source network, but no quote could be issued for that funding route, for example because the quote rejected the amount. Only the preferred funding route is quoted, so the address is not retried on another funded network. Retrying later, or with a different \u0060network\u0060 filter or amount, can succeed."
         ],
+        "example": "insufficient_funds",
         "x-ms-enum": {
           "name": "IneligibleWalletAuthorizationAddressCode",
           "modelAsString": false,
@@ -69357,11 +69304,11 @@
         ],
         "type": "string",
         "description": "A machine-readable code indicating why this address has no eligible mandate approval option. The enum is closed; any value the server returns must be listed below. Adding a new code is a deliberate, coordinated API change; clients receiving an undocumented value should treat it as a server violating the spec.",
-        "example": "insufficient_funds",
         "x-enum-descriptions": [
           "The address does not hold enough of a supported asset on a supported source network to approve the mandate.",
           "The address was superseded because a preferred funding option was selected instead."
         ],
+        "example": "insufficient_funds",
         "x-ms-enum": {
           "name": "IneligibleWalletMandateApprovalAddressesCode",
           "modelAsString": false,
@@ -71608,10 +71555,10 @@
         ],
         "type": "string",
         "description": "The type of criterion to use. This should be \u0060transferAmount\u0060.",
-        "example": "transferAmount",
         "x-enum-varnames": [
           "TransferAmountCriterionTypeTransferAmount"
         ],
+        "example": "transferAmount",
         "x-ms-enum": {
           "name": "TransferAmountType",
           "modelAsString": false,
@@ -71630,11 +71577,11 @@
         ],
         "type": "string",
         "description": "The currency of the comparison. \u0060usd\u0060 covers \u0060usd\u0060, \u0060usdc\u0060, and custom stablecoins backed by USD. \u0060eur\u0060 covers \u0060eur\u0060, \u0060eurc\u0060, and custom stablecoins backed by EUR.",
-        "example": "usd",
         "x-enum-varnames": [
           "TransferAmountCriterionCurrencyUsd",
           "TransferAmountCriterionCurrencyEur"
         ],
+        "example": "usd",
         "x-ms-enum": {
           "name": "TransferAmountCriterionCurrency",
           "modelAsString": false,
@@ -71660,7 +71607,6 @@
         ],
         "type": "string",
         "description": "The operator to use for the comparison. The larger eligible leg of the transfer will be on the left-hand side of the operator, and the \u0060amount\u0060 field will be on the right-hand side.",
-        "example": "\u003C=",
         "x-enum-varnames": [
           "TransferAmountCriterionOperatorGreaterThan",
           "TransferAmountCriterionOperatorGreaterThanEqual",
@@ -71668,6 +71614,7 @@
           "TransferAmountCriterionOperatorLessThanEqual",
           "TransferAmountCriterionOperatorEqualEqual"
         ],
+        "example": "\u003C=",
         "x-ms-enum": {
           "name": "TransferAmountCriterionOperator",
           "modelAsString": false,
@@ -71702,11 +71649,11 @@
         ],
         "type": "string",
         "description": "Whether matching the rule rejects or accepts the transfer.",
-        "example": "accept",
         "x-enum-varnames": [
           "TransferRuleActionReject",
           "TransferRuleActionAccept"
         ],
+        "example": "accept",
         "x-ms-enum": {
           "name": "TransferRuleAction",
           "modelAsString": false,
@@ -71770,7 +71717,6 @@
         ],
         "type": "string",
         "description": "The current evaluation status of the policy.",
-        "example": "active",
         "x-enum-varnames": [
           "PolicyStatusActive",
           "PolicyStatusPaused"
@@ -71779,6 +71725,7 @@
           "The policy is evaluated.",
           "The policy is skipped during evaluation, as if it were not attached."
         ],
+        "example": "active",
         "x-ms-enum": {
           "name": "PolicyStatus",
           "modelAsString": false,
@@ -71915,8 +71862,8 @@
         ],
         "type": "string",
         "description": "The encoding of the message. Use \u0060utf8\u0060 to evaluate the literal UTF-8 bytes of the message, or \u0060base64\u0060 to decode an RFC 4648 standard Base64 string before evaluating. Base64 input must use the standard \u0060\u002B\u0060 and \u0060/\u0060 alphabet with \u0060=\u0060 padding where required. If omitted, the message is interpreted as UTF-8.",
-        "example": "utf8",
         "x-go-type": "string",
+        "example": "utf8",
         "x-ms-enum": {
           "name": "SignSolMessageSimulationInputEncoding",
           "modelAsString": false,
@@ -72144,8 +72091,8 @@
         ],
         "type": "string",
         "description": "The scope of the policy.",
-        "example": "project",
         "x-go-type": "PolicyScope",
+        "example": "project",
         "x-ms-enum": {
           "name": "EvaluatedPolicyScope",
           "modelAsString": false,
@@ -72167,8 +72114,8 @@
         ],
         "type": "string",
         "description": "The usage type.",
-        "example": "count",
         "x-go-type": "string",
+        "example": "count",
         "x-ms-enum": {
           "name": "CountType",
           "modelAsString": false,
@@ -72186,8 +72133,8 @@
         ],
         "type": "string",
         "description": "The usage type.",
-        "example": "value",
         "x-go-type": "string",
+        "example": "value",
         "x-ms-enum": {
           "name": "ValueType",
           "modelAsString": false,
@@ -72205,8 +72152,8 @@
         ],
         "type": "string",
         "description": "The criterion type.",
-        "example": "rateLimiting",
         "x-go-type": "string",
+        "example": "rateLimiting",
         "x-ms-enum": {
           "name": "RateLimitingType",
           "modelAsString": false,
@@ -72225,8 +72172,8 @@
         ],
         "type": "string",
         "description": "Whose operations the counter totals. \u0060project\u0060 counts operations of every account in the project, not only the account in the request. \u0060end_user\u0060 counts operations of the end user in the request.",
-        "example": "project",
         "x-go-type": "string",
+        "example": "project",
         "x-ms-enum": {
           "name": "RateLimitingObservationScope",
           "modelAsString": false,
@@ -72249,8 +72196,8 @@
         ],
         "type": "string",
         "description": "Whether the real operation would be accepted or rejected.",
-        "example": "reject",
         "x-go-type": "string",
+        "example": "reject",
         "x-ms-enum": {
           "name": "PolicySimulationResultAction",
           "modelAsString": false,
@@ -75659,6 +75606,7 @@
               }
             },
             "description": "A fiat deposit destination. Represents a single bank account provisioned at a single banking partner. Each deposit destination has one status and one lifecycle. The \u0060fiat\u0060 object contains the bank account details, keyed by account type.",
+            "x-audience": "public",
             "example": {
               "depositDestinationId": "depositDestination_cf4958d2-b068-6bf9-da01-eee44f157336",
               "accountId": "account_af2937b0-9846-4fe7-bfe9-ccc22d935114",
@@ -75687,8 +75635,7 @@
               },
               "createdAt": "2025-06-01T00:00:00Z",
               "updatedAt": "2025-06-01T00:00:00Z"
-            },
-            "x-audience": "public"
+            }
           }
         ]
       },
@@ -78877,6 +78824,7 @@
               }
             },
             "description": "ABI function type for contract functions.",
+            "x-audience": "public",
             "example": {
               "type": "function",
               "name": "balanceOf",
@@ -78895,8 +78843,7 @@
                 }
               ],
               "stateMutability": "view"
-            },
-            "x-audience": "public"
+            }
           }
         ]
       },
@@ -85107,8 +85054,8 @@
       "pattern": "^[0-9]{4,17}$",
       "type": "string",
       "description": "The bank account number.",
-      "example": "123456789",
-      "x-audience": "public"
+      "x-audience": "public",
+      "example": "123456789"
     },
     "BankAccountUs": {
       "required": [
@@ -85148,8 +85095,8 @@
           "pattern": "^[0-9]{4,17}$",
           "type": "string",
           "description": "The bank account number.",
-          "example": "123456789",
-          "x-audience": "public"
+          "x-audience": "public",
+          "example": "123456789"
         },
         "bankAddress": {
           "type": "string",
@@ -85245,6 +85192,7 @@
         }
       },
       "description": "A fiat deposit destination. Represents a single bank account provisioned at a single banking partner. Each deposit destination has one status and one lifecycle. The \u0060fiat\u0060 object contains the bank account details, keyed by account type.",
+      "x-audience": "public",
       "example": {
         "depositDestinationId": "depositDestination_cf4958d2-b068-6bf9-da01-eee44f157336",
         "accountId": "account_af2937b0-9846-4fe7-bfe9-ccc22d935114",
@@ -85273,8 +85221,7 @@
         },
         "createdAt": "2025-06-01T00:00:00Z",
         "updatedAt": "2025-06-01T00:00:00Z"
-      },
-      "x-audience": "public"
+      }
     },
     "CreateDepositDestinationRequestBase": {
       "required": [
@@ -85397,10 +85344,10 @@
         }
       },
       "description": "Fiat-specific request fields for creating a deposit destination. The server determines the account type and provisioning method based on the account\u0027s eligibility. Optionally specify a \u0060paymentRail\u0060 to target a specific payment rail, which may influence banking partner selection.",
+      "x-audience": "public",
       "example": {
         "currency": "usd"
-      },
-      "x-audience": "public"
+      }
     },
     "CreateFiatDepositDestinationRequest": {
       "title": "Fiat",
@@ -85436,6 +85383,7 @@
           "$ref": "#/components/schemas/CreateFiatDepositDestinationRequestAllOf2Fiat"
         }
       },
+      "x-audience": "public",
       "example": {
         "accountId": "account_af2937b0-9846-4fe7-bfe9-ccc22d935114",
         "type": "fiat",
@@ -85450,8 +85398,7 @@
           "customer_id": "123e4567-e89b-12d3-a456-426614174000",
           "reference": "order-12345"
         }
-      },
-      "x-audience": "public"
+      }
     },
     "PaymentMethodId": {
       "pattern": "^paymentMethod_[a-f0-9\\-]{36}$",
@@ -85532,12 +85479,12 @@
         }
       },
       "description": "Structured, machine-readable information about why a transfer failed. Always present when \u0060status\u0060 is \u0060failed\u0060 (a \u0060generic_failure\u0060 code is used when no more specific code applies), and omitted otherwise.",
+      "x-audience": "public",
       "example": {
         "failureCode": "insufficient_balance",
         "failureMessage": "Insufficient balance to complete this transfer.",
         "failureLink": "https://docs.cdp.coinbase.com/api-reference/v2/failures#insufficient_balance"
-      },
-      "x-audience": "public"
+      }
     },
     "PositiveDecimal": {
       "pattern": "^\\\u002B?(?:(?:0*[1-9]\\d*)(?:\\.\\d*)?|0*\\.\\d*[1-9]\\d*)$",
@@ -85568,6 +85515,7 @@
         }
       },
       "description": "A financial service provider associated with a travel rule party: the institution that holds the party\u0027s account and moves funds on their behalf. Use this instead of the deprecated \u0060financialInstitution\u0060 and \u0060virtualAssetServiceProvider\u0060 inputs.",
+      "x-audience": "public",
       "example": {
         "name": "Fidelity Digital Asset Services, LLC",
         "identifier": {
@@ -85582,8 +85530,7 @@
           "postCode": "94105",
           "countryCode": "US"
         }
-      },
-      "x-audience": "public"
+      }
     },
     "TravelRuleParty": {
       "type": "object",
@@ -85600,8 +85547,8 @@
         "financialInstitution": {
           "type": "string",
           "description": "Name of the financial institution.\n\n\u003E **Deprecation Notice:** Superseded by \u0060financialServiceProvider\u0060. Accepted\n\u003E for backward compatibility; no removal date has been announced. Replacement:\n\u003E \u0060financialServiceProvider.name\u0060 with a typed \u0060identifier\u0060 \u2014 \u0060registry_id\u0060 on\n\u003E the beneficiary, \u0060registry_id\u0060 or \u0060lei\u0060 on the intermediary send originator.\n\u003E Do not send both fields for the same party.",
-          "example": "PayPal, Inc.",
-          "deprecated": true
+          "deprecated": true,
+          "example": "PayPal, Inc."
         },
         "financialServiceProvider": {
           "$ref": "#/components/schemas/TravelRulePartyFinancialServiceProvider"
@@ -85745,8 +85692,8 @@
         "accountNumber": {
           "type": "string",
           "description": "The originator\u0027s account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise.",
-          "example": "123456789",
-          "x-audience": "public"
+          "x-audience": "public",
+          "example": "123456789"
         },
         "name": {
           "type": "string",
@@ -85760,8 +85707,8 @@
         "financialInstitution": {
           "type": "string",
           "description": "Name of the financial institution.\n\n\u003E **Deprecation Notice:** Superseded by \u0060financialServiceProvider\u0060. Accepted\n\u003E for backward compatibility; no removal date has been announced. Replacement:\n\u003E \u0060financialServiceProvider.name\u0060 with \u0060identifier.type: registry_id\u0060. Do not\n\u003E send both fields for the same party.",
-          "example": "PayPal, Inc.",
-          "deprecated": true
+          "deprecated": true,
+          "example": "PayPal, Inc."
         },
         "virtualAssetServiceProvider": {
           "description": "Information about the Virtual Asset Service Provider (VASP) for a deposit\ntravel rule submission.\n\n\u003E **Deprecation Notice:** Superseded by\n\u003E \u0060DepositTravelRuleOriginator.financialServiceProvider\u0060. Accepted for backward\n\u003E compatibility; no removal date has been announced. The deposit originator\n\u003E accepts \u0060identifier.type: registry_id\u0060 only, as a UUID; \u0060lei\u0060 is rejected. The\n\u003E legacy \u0060identifier\u0060 string is passed through unchanged and is not a substitute\n\u003E for a registry ID. Do not send this field and \u0060financialServiceProvider\u0060 for the\n\u003E same party.",
@@ -85969,7 +85916,6 @@
       ],
       "type": "string",
       "description": "The most recent meaningful event on the payment session.\nFor session-level milestones the value is one of \u0060created\u0060 or \u0060canceled\u0060. For action outcomes the value follows the pattern \u0060{action}_{result}\u0060 \u2014 e.g. \u0060authorization_succeeded\u0060, \u0060capture_pending\u0060, \u0060refund_failed\u0060.",
-      "example": "created",
       "x-enum-varnames": [
         "PaymentSessionStatusCreated",
         "PaymentSessionStatusCanceled",
@@ -85986,6 +85932,7 @@
         "PaymentSessionStatusRefundSucceeded",
         "PaymentSessionStatusRefundFailed"
       ],
+      "example": "created",
       "x-ms-enum": {
         "name": "PaymentSessionStatus",
         "modelAsString": false,
@@ -87959,6 +87906,7 @@
         }
       },
       "description": "ABI function type for contract functions.",
+      "x-audience": "public",
       "example": {
         "type": "function",
         "name": "balanceOf",
@@ -87977,8 +87925,7 @@
           }
         ],
         "stateMutability": "view"
-      },
-      "x-audience": "public"
+      }
     },
     "AbiInput": {
       "title": "AbiInput",
@@ -88014,6 +87961,7 @@
         "$ref": "#/components/schemas/AbiItem"
       },
       "description": "Contract ABI Specification following Solidity\u0027s external JSON interface format.",
+      "x-audience": "public",
       "example": [
         {
           "type": "function",
@@ -88063,8 +88011,7 @@
             }
           ]
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "EvmDataParameterCondition": {
       "title": "EvmDataParameterCondition",
@@ -88150,6 +88097,7 @@
         "$ref": "#/components/schemas/PrepareUserOperationCriteriaItem"
       },
       "description": "A schema for specifying criteria for the SignEvmTransaction operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "ethValue",
@@ -88163,8 +88111,7 @@
           ],
           "operator": "in"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SignEvmMessageCriteria": {
       "type": "array",
@@ -88172,13 +88119,13 @@
         "$ref": "#/components/schemas/SignEvmMessageCriteriaItem"
       },
       "description": "A schema for specifying the rejection criteria for the SignEvmMessage operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "evmMessage",
           "match": "^hello ([a-z]\u002B)$"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SignEvmTypedDataCriteria": {
       "type": "array",
@@ -88186,6 +88133,7 @@
         "$ref": "#/components/schemas/SignEndUserEvmTypedDataCriteriaItem"
       },
       "description": "A schema for specifying criteria for the SignEvmTypedData operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "evmTypedDataField",
@@ -88248,8 +88196,7 @@
           ],
           "operator": "in"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SolDataParameterCondition": {
       "title": "SolDataParameterCondition",
@@ -88318,6 +88265,7 @@
         "$ref": "#/components/schemas/SignEndUserSolTransactionCriteriaItem"
       },
       "description": "A schema for specifying criteria for the SignSolTransaction operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "solAddress",
@@ -88326,8 +88274,7 @@
           ],
           "operator": "in"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SendSolTransactionCriteria": {
       "type": "array",
@@ -88335,6 +88282,7 @@
         "$ref": "#/components/schemas/SendEndUserSolTransactionCriteriaItem"
       },
       "description": "A schema for specifying criteria for the SendSolTransaction operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "solAddress",
@@ -88348,8 +88296,7 @@
           "solValue": "1000000000000000000",
           "operator": "\u003C="
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SignSolMessageCriteria": {
       "type": "array",
@@ -88357,13 +88304,13 @@
         "$ref": "#/components/schemas/SignSolMessageCriteriaItem"
       },
       "description": "A schema for specifying criteria for the SignSolMessage operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "solMessage",
           "match": "^hello ([a-z]\u002B)$"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "PrepareUserOperationCriteria": {
       "type": "array",
@@ -88371,6 +88318,7 @@
         "$ref": "#/components/schemas/PrepareUserOperationCriteriaItem"
       },
       "description": "A schema for specifying criteria for the PrepareUserOperation operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "ethValue",
@@ -88384,8 +88332,7 @@
           ],
           "operator": "in"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SendUserOperationCriteria": {
       "type": "array",
@@ -88393,6 +88340,7 @@
         "$ref": "#/components/schemas/PrepareUserOperationCriteriaItem"
       },
       "description": "A schema for specifying criteria for the SendUserOperation operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "ethValue",
@@ -88406,8 +88354,7 @@
           ],
           "operator": "in"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SignEndUserEvmTransactionCriteria": {
       "type": "array",
@@ -88415,6 +88362,7 @@
         "$ref": "#/components/schemas/SignEndUserEvmTransactionCriteriaItem"
       },
       "description": "A schema for specifying criteria for the signEndUserEvmTransaction operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "ethValue",
@@ -88449,8 +88397,7 @@
           "changeCents": 10000,
           "operator": "\u003C="
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SendEndUserEvmTransactionCriteria": {
       "type": "array",
@@ -88458,6 +88405,7 @@
         "$ref": "#/components/schemas/PrepareUserOperationCriteriaItem"
       },
       "description": "A schema for specifying criteria for the sendEndUserEvmTransaction operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "ethValue",
@@ -88500,8 +88448,7 @@
           "changeCents": 10000,
           "operator": "\u003C="
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SignEndUserEvmMessageCriteria": {
       "type": "array",
@@ -88509,13 +88456,13 @@
         "$ref": "#/components/schemas/SignEndUserEvmMessageCriteriaItem"
       },
       "description": "A schema for specifying criteria for the signEndUserEvmMessage operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "evmMessage",
           "match": "^hello ([a-z]\u002B)$"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SignEndUserEvmTypedDataCriteria": {
       "type": "array",
@@ -88523,6 +88470,7 @@
         "$ref": "#/components/schemas/SignEndUserEvmTypedDataCriteriaItem"
       },
       "description": "A schema for specifying criteria for the signEndUserEvmTypedData operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "evmTypedDataField",
@@ -88585,8 +88533,7 @@
           ],
           "operator": "in"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SignEndUserSolTransactionCriteria": {
       "type": "array",
@@ -88594,6 +88541,7 @@
         "$ref": "#/components/schemas/SignEndUserSolTransactionCriteriaItem"
       },
       "description": "A schema for specifying criteria for the signEndUserSolTransaction operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "solAddress",
@@ -88651,8 +88599,7 @@
           ],
           "operator": "in"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SendEndUserSolTransactionCriteria": {
       "type": "array",
@@ -88660,6 +88607,7 @@
         "$ref": "#/components/schemas/SendEndUserSolTransactionCriteriaItem"
       },
       "description": "A schema for specifying criteria for the sendEndUserSolTransaction operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "solAddress",
@@ -88725,8 +88673,7 @@
           ],
           "operator": "in"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SignEndUserSolMessageCriteria": {
       "type": "array",
@@ -88734,13 +88681,13 @@
         "$ref": "#/components/schemas/SignEndUserSolMessageCriteriaItem"
       },
       "description": "A schema for specifying criteria for the signEndUserSolMessage operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "solMessage",
           "match": "^hello ([a-z]\u002B)$"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SendEndUserEvmAssetCriteria": {
       "type": "array",
@@ -88748,6 +88695,7 @@
         "$ref": "#/components/schemas/CreateEndUserEvmSwapCriteriaItem"
       },
       "description": "A schema for specifying criteria for the sendEndUserEvmAsset operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "ethValue",
@@ -88790,8 +88738,7 @@
           "changeCents": 10000,
           "operator": "\u003C="
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SendEndUserSolAssetCriteria": {
       "type": "array",
@@ -88799,6 +88746,7 @@
         "$ref": "#/components/schemas/SendEndUserSolAssetCriteriaItem"
       },
       "description": "A schema for specifying criteria for the sendEndUserSolAsset operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "splAddress",
@@ -88838,8 +88786,7 @@
           ],
           "operator": "in"
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "SendEndUserOperationCriteria": {
       "type": "array",
@@ -88847,6 +88794,7 @@
         "$ref": "#/components/schemas/PrepareUserOperationCriteriaItem"
       },
       "description": "A schema for specifying criteria for the sendEndUserOperation operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "ethValue",
@@ -88889,8 +88837,7 @@
           "changeCents": 10000,
           "operator": "\u003C="
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "CreateEndUserEvmSwapCriteria": {
       "type": "array",
@@ -88898,6 +88845,7 @@
         "$ref": "#/components/schemas/CreateEndUserEvmSwapCriteriaItem"
       },
       "description": "A schema for specifying criteria for the createEndUserEvmSwap operation.",
+      "x-audience": "public",
       "example": [
         {
           "type": "evmNetwork",
@@ -88928,8 +88876,7 @@
           "changeCents": 10000,
           "operator": "\u003C="
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "TransferCriteria": {
       "type": "array",
@@ -88937,6 +88884,7 @@
         "$ref": "#/components/schemas/TransferCriteriaItem"
       },
       "description": "A set of criteria that must all match for the transfer rule to apply. The \u0060evmAddress\u0060, \u0060evmNetwork\u0060, \u0060solAddress\u0060, and \u0060solNetwork\u0060 criteria apply only to onchain transfer targets. The \u0060transferAmount\u0060 criterion applies to every transfer target.",
+      "x-audience": "public",
       "example": [
         {
           "type": "evmAddress",
@@ -88951,8 +88899,7 @@
           "amount": "10000.00",
           "operator": "\u003C="
         }
-      ],
-      "x-audience": "public"
+      ]
     },
     "PolicyRules": {
       "type": "array",
@@ -89990,11 +89937,11 @@
       ],
       "type": "string",
       "description": "A CDP service whose health and maintenance status are tracked here.",
-      "example": "payments_acceptance",
       "x-enum-descriptions": [
         "Payment Acceptance \u2014 accepting and processing payments on behalf of merchants.",
         "CDP\u0027s webhook delivery infrastructure."
       ],
+      "example": "payments_acceptance",
       "x-ms-enum": {
         "name": "HealthService",
         "modelAsString": false,
@@ -90171,11 +90118,11 @@
       ],
       "type": "string",
       "description": "The interaction mode for the limit upgrade request:\n- \u0060api\u0060: Submit identity fields directly in the API request.\n- \u0060embedded\u0060: Return a Coinbase-hosted URL where the user enters identity fields.\n",
-      "example": "api",
       "x-enum-varnames": [
         "OnrampLimitUpgradeInteractionModeAPI",
         "OnrampLimitUpgradeInteractionModeEmbedded"
       ],
+      "example": "api",
       "x-ms-enum": {
         "name": "OnrampLimitUpgradeInteractionMode",
         "modelAsString": false,
@@ -90352,8 +90299,8 @@
           "pattern": "^[A-Z0-9]{4}$",
           "type": "string",
           "description": "Deprecated: use \u0060accountLast4\u0060 instead. The last 4 characters of the account identifier.",
-          "example": "5678",
-          "deprecated": true
+          "deprecated": true,
+          "example": "5678"
         },
         "bic": {
           "pattern": "^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$",
@@ -91487,7 +91434,6 @@
       ],
       "type": "string",
       "description": "A finer-grained operation within a service. Optional \u2014 omitted when a health status or maintenance window applies to the service as a whole.",
-      "example": "payment_session_capture",
       "x-enum-descriptions": [
         "Authorizing a payment session funded by the customer\u0027s onchain wallet.",
         "Authorizing a payment session funded by the customer\u0027s Coinbase account.",
@@ -91498,6 +91444,7 @@
         "Disbursing funds to a payee.",
         "Linking a customer\u0027s external account to Payment Acceptance."
       ],
+      "example": "payment_session_capture",
       "x-ms-enum": {
         "name": "HealthOperation",
         "modelAsString": false,
@@ -91547,7 +91494,6 @@
       ],
       "type": "string",
       "description": "The operational status of a service or operation. \u0060operational\u0060, \u0060degraded_performance\u0060, \u0060partial_outage\u0060, and \u0060major_outage\u0060 form a severity ladder that can move up or down between adjacent levels as an organic issue develops or recovers.",
-      "example": "major_outage",
       "x-enum-descriptions": [
         "Working normally.",
         "Elevated latency or reduced capacity, with no significant failure rate.",
@@ -91555,6 +91501,7 @@
         "A significant portion of requests are failing; most users are impacted.",
         "A planned maintenance window is active \u2014 not a failure. Computed, not caller-settable: returned when there is an active maintenance window and no organic outage is currently declared."
       ],
+      "example": "major_outage",
       "x-ms-enum": {
         "name": "HealthStatusValue",
         "modelAsString": false,
@@ -91613,13 +91560,13 @@
       ],
       "type": "string",
       "description": "The lifecycle status of a maintenance window: \u0060scheduled\u0060 \u2192 \u0060started\u0060 \u2192 \u0060completed\u0060, or \u0060scheduled\u0060 \u2192 \u0060canceled\u0060. \u0060completed\u0060 and \u0060canceled\u0060 are terminal.",
-      "example": "scheduled",
       "x-enum-descriptions": [
         "The maintenance window has been scheduled but has not started yet.",
         "The maintenance window is currently in progress.",
         "The maintenance window has finished.",
         "The maintenance window was canceled before starting."
       ],
+      "example": "scheduled",
       "x-ms-enum": {
         "name": "MaintenanceStatus",
         "modelAsString": false,
@@ -92107,8 +92054,8 @@
         "accountNumber": {
           "type": "string",
           "description": "The originator\u0027s account number at their originating financial institution. Required for intermediary transfers where the originator is not directly custodied; omit otherwise.",
-          "example": "123456789",
-          "x-audience": "public"
+          "x-audience": "public",
+          "example": "123456789"
         },
         "virtualAssetServiceProvider": {
           "$ref": "#/components/schemas/TravelRuleOriginatorAllOf2VirtualAssetServiceProvider"
@@ -92914,8 +92861,8 @@
             "string"
           ],
           "description": "The estimated gas limit that should be used to send the transaction to guarantee settlement.",
-          "example": "100000",
-          "x-go-type": "*string"
+          "x-go-type": "*string",
+          "example": "100000"
         },
         "gasPrice": {
           "pattern": "^\\d\u002B$",
@@ -94059,13 +94006,13 @@
       ],
       "type": "string",
       "description": "The lifecycle status of a maintenance window: \u0060scheduled\u0060 \u2192 \u0060started\u0060 \u2192 \u0060completed\u0060, or \u0060scheduled\u0060 \u2192 \u0060canceled\u0060. \u0060completed\u0060 and \u0060canceled\u0060 are terminal.",
-      "example": "scheduled",
       "x-enum-descriptions": [
         "The maintenance window has been scheduled but has not started yet.",
         "The maintenance window is currently in progress.",
         "The maintenance window has finished.",
         "The maintenance window was canceled before starting."
       ],
+      "example": "scheduled",
       "x-ms-enum": {
         "name": "MaintenanceWindowStatus",
         "modelAsString": false,
@@ -94222,8 +94169,8 @@
           "maxLength": 128,
           "type": "string",
           "description": "The merchant name displayed to the recipient. Reflects the supplied \u0060merchantName\u0060 or the default merchant name configured for your entity.",
-          "example": "Acme Store",
-          "x-audience": "public"
+          "x-audience": "public",
+          "example": "Acme Store"
         }
       },
       "x-audience": "public"
@@ -94235,8 +94182,8 @@
           "maxLength": 128,
           "type": "string",
           "description": "The merchant name to display to the recipient. When provided, this overrides the default merchant name configured for your entity. If omitted or empty, the default name is used. Useful when a merchant operates multiple storefronts or brands under a single entity.",
-          "example": "Acme Store",
-          "x-audience": "public"
+          "x-audience": "public",
+          "example": "Acme Store"
         }
       },
       "x-audience": "public"
@@ -94263,8 +94210,8 @@
           "type": "string",
           "description": "Use the root-level \u0060secret\u0060 field instead. Maintained for backward compatibility only.",
           "format": "uuid",
-          "example": "123e4567-e89b-12d3-a456-426614174000",
-          "deprecated": true
+          "deprecated": true,
+          "example": "123e4567-e89b-12d3-a456-426614174000"
         }
       }
     },
@@ -94362,7 +94309,8 @@
     },
     "X402PaymentRequiredExtensions": {
       "type": "object",
-      "description": "Optional protocol extensions. Unknown keys are forwarded as-is into the signed payment payload."
+      "description": "Optional protocol extensions. Unknown keys are forwarded as-is into the signed payment payload.",
+      "example": {}
     },
     "X402V2PaymentPayloadExtensions": {
       "type": "object",
@@ -94442,11 +94390,13 @@
     },
     "X402McpRequestParams": {
       "type": "object",
-      "description": "Optional parameters for the method."
+      "description": "Optional parameters for the method.",
+      "example": {}
     },
     "X402McpErrorData": {
       "type": "object",
-      "description": "Additional error data."
+      "description": "Additional error data.",
+      "example": {}
     },
     "X402McpResponseResult": {
       "type": "object",
@@ -94473,7 +94423,8 @@
     },
     "X402VerifyResponseResponseExtra": {
       "type": "object",
-      "description": "Optional scheme-specific verify metadata returned by the facilitator."
+      "description": "Optional scheme-specific verify metadata returned by the facilitator.",
+      "example": {}
     },
     "X402SettleResponseResponseExtra": {
       "type": "object",
@@ -94593,7 +94544,8 @@
     },
     "X402PaymentRequiredExtensionsProperty": {
       "type": "object",
-      "description": "Optional protocol extensions. Unknown keys are forwarded as-is into the signed payment payload."
+      "description": "Optional protocol extensions. Unknown keys are forwarded as-is into the signed payment payload.",
+      "example": {}
     },
     "SmartAccountVaultDepositRequestAllOf2PaymasterContext": {
       "type": "object",
