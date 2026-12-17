@@ -2,7 +2,7 @@
   "descriptionHash": "CD489A144DC256402AD6F4FFC5053E940AB77F1C983277924BFE3E0F56FD169898127EBC07C562303FE96F62EF44578C80D1F144F74BABAE3E4E44F4EED9F4B3",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "CoinbaseCdpOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Coinbase.OpenApiClients.Cdp",
